@@ -1,1172 +1,497 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>ساعة الباحث محمد بوحميدة</title>
-
-        <!-- Fonts & Tailwind CSS -->
-        <script src="https://cdn.tailwindcss.com"></script>
-        <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Orbitron:wght@400;600;800;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-        <script>
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        colors: {
-                            gold: {
-                                300: '#ffe58f',
-                                400: '#ffd666',
-                                500: '#faad14',
-                                600: '#d48806',
-                            },
-                            cyanNeon: '#00f3ff',
-                        },
-                        fontFamily: {
-                            tajawal: ['Tajawal', 'sans-serif'],
-                            orbitron: ['Orbitron', 'sans-serif'],
-                            amiri: ['Amiri', 'serif'],
-                        }
-                    }
-                }
-            }
-        </script>
-
-        <style>
-            body {
-                background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
-                font-family: 'Tajawal', sans-serif;
-                overflow-x: hidden;
-            }
-
-            /* Neon Glow Effects */
-            .neon-cyan-text {
-                text-shadow: 0 0 10px rgba(0, 243, 255, 0.6), 0 0 20px rgba(0, 243, 255, 0.4);
-            }
-            .neon-gold-text {
-                text-shadow: 0 0 10px rgba(250, 173, 20, 0.6), 0 0 20px rgba(250, 173, 20, 0.4);
-            }
-            .glass-panel {
-                background: rgba(15, 23, 42, 0.75);
-                backdrop-filter: blur(16px);
-                border: 1px solid rgba(255, 215, 0, 0.15);
-                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            }
-
-            /* Smooth Clock Hands Transition */
-            .clock-hand {
-                transform-origin: 50% 100%;
-                transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44);
-            }
-        </style>
-    </head>
-    <body class="min-h-screen text-slate-100 flex flex-col justify-between items-center p-4 relative overflow-y-auto">
-
-        <!-- Language Selector Bar -->
-        <div class="z-20 w-full max-w-5xl flex justify-center items-center mb-2">
-            <div class="glass-panel px-3 py-1.5 rounded-2xl flex items-center gap-2 border-gold-500/30">
-                <i class="fa-solid fa-globe text-cyanNeon text-sm"></i>
-                <select id="language-select" class="bg-slate-900/90 text-gold-400 text-xs sm:text-sm font-bold border border-gold-500/30 rounded-xl px-2 py-1 outline-none cursor-pointer hover:border-cyanNeon transition-colors">
-                    <option value="ar">العربية (Arabic)</option>
-                    <option value="en">English</option>
-                    <option value="fr">Français (French)</option>
-                    <option value="es">Español (Spanish)</option>
-                    <option value="de">Deutsch (German)</option>
-                    <option value="zh">中文 (Chinese)</option>
-                    <option value="hi">हिन्दी (Hindi)</option>
-                    <option value="ru">Русский (Russian)</option>
-                    <option value="ja">日本語 (Japanese)</option>
-                    <option value="it">Italiano (Italian)</option>
-                    <option value="sv">Svenska (Swedish)</option>
-                    <option value="tr">Türkçe (Turkish)</option>
-                    <option value="pt">Português (Portuguese)</option>
-                    <option value="fa">فارسی (Persian)</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- Top Cosmic Journey Banner -->
-        <div class="z-20 w-full max-w-4xl px-2 mb-3">
-            <div class="glass-panel px-4 py-3 rounded-2xl border border-cyanNeon/40 text-center shadow-[0_0_20px_rgba(0,243,255,0.15)] space-y-2 relative">
-                <p id="top-cosmic-banner" class="text-xs sm:text-sm md:text-base font-bold text-cyanNeon neon-cyan-text leading-relaxed">
-                    <i class="fa-solid fa-clock-rotate-left text-gold-400 ml-1.5"></i>
-                    الكون في رحلة عودة إلى الماضي، كل يومٍ يمرّ انطلاقا من 10 ماي 2010 يُعيد الأرض ألف عامٍ إلى الماضي. تابع الرحلة لحظة بلحظة، وحوّل أيّ تاريخ إلى سنوات في الماضي.
-                </p>
-                <p id="top-cosmic-subbanner" class="text-xs sm:text-sm text-slate-200 leading-relaxed pt-2 border-t border-cyanNeon/20">
-                    نحن نعيش اليوم مناخا شبيها بالذي كانت عليه الأرض قبل 6 مليون سنة، ترقبوا معي في قادم الأيام تحسن جهاز مناعة جسم الإنسان (تحفيزه و تنشيطه و تقويته) نتيجة هذا السفر إلى الماضي (استدارة الزمان).
-                </p>
-                <p id="top-cosmic-date" class="text-[11px] sm:text-xs font-semibold text-gold-400 pt-1">
-                    <i class="fa-regular fa-clock ml-1"></i> صممت هذه الساعة يوم 12 نوفمبر 2026.
-                </p>
-            </div>
-        </div>
-
-        <!-- Background Ambient Elements -->
-        <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-            <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyanNeon/10 rounded-full blur-3xl"></div>
-            <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
-        </div>
-
-        <!-- Main Display Container -->
-        <main class="z-10 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 my-auto w-full max-w-5xl">
-            
-            <!-- Analog Clock Column with High-Precision Live Counter -->
-            <div class="flex flex-col items-center justify-center gap-4 flex-shrink-0">
-                <!-- Live 2-Decimal Years Past Travel Display above Analog Clock -->
-                <div class="glass-panel px-6 py-3 rounded-2xl border border-cyanNeon/40 shadow-[0_0_20px_rgba(0,243,255,0.2)] text-center">
-                    <div class="flex items-center justify-center gap-2.5 text-cyanNeon font-orbitron text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wider neon-cyan-text" dir="ltr">
-                        <i class="fa-solid fa-hourglass-half text-gold-400 text-lg sm:text-xl md:text-2xl animate-pulse"></i>
-                        <span id="live-precise-years">6025000.00</span>
-                    </div>
-                    <div id="live-precise-label" class="text-xs sm:text-sm md:text-base text-gold-300 font-bold mt-1">
-                        سنة في الماضي
-                    </div>
-                </div>
-
-                <!-- Analog Clock -->
-                <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full glass-panel flex items-center justify-center border-2 border-gold-500/30 shadow-[0_0_50px_rgba(250,173,20,0.15)] flex-shrink-0">
-                    
-                    <!-- Outer Decorative Rings -->
-                    <div class="absolute inset-2 rounded-full border border-dashed border-cyanNeon/30"></div>
-                    <div class="absolute inset-4 rounded-full border border-slate-700"></div>
-                    
-                    <!-- Center Emblem & Researcher Signature Inside Dial -->
-                    <div class="absolute inset-0 flex flex-col items-center justify-between py-14 sm:py-16 md:py-20 pointer-events-none select-none z-10">
-                        <div id="dial-top-group" class="flex flex-col items-center transition-opacity duration-700">
-                            <div id="dial-name" class="text-[11px] sm:text-xs md:text-sm font-bold text-gold-300/90 tracking-wide neon-gold-text text-center px-4">
-                                محمد بوحميدة
-                            </div>
-                            <div id="dial-birth" class="text-[9px] sm:text-[10px] md:text-xs font-bold text-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.7)] mt-0.5 text-center px-4">
-                                مولود في 1969
-                            </div>
-                        </div>
-                        <div id="dial-location" class="text-[9px] sm:text-[10px] md:text-xs font-medium text-cyanNeon/80 tracking-normal transition-opacity duration-700 text-center px-4">
-                            عين الصفراء ولاية النعامة الجزائر
-                        </div>
-                    </div>
-
-                    <!-- Clock Dial Markers -->
-                    <div id="dial-markers" class="absolute inset-0"></div>
-
-                    <!-- Hands Container -->
-                    <div class="relative w-full h-full">
-                        <!-- Hour Hand -->
-                        <div id="hour-hand" class="clock-hand absolute top-[25%] left-1/2 w-1.5 md:w-2 h-[25%] bg-gradient-to-t from-gold-500 to-amber-300 rounded-full z-30 -translate-x-1/2 shadow-[0_0_10px_rgba(250,173,20,0.8)]"></div>
-                        
-                        <!-- Minute Hand -->
-                        <div id="minute-hand" class="clock-hand absolute top-[15%] left-1/2 w-1 md:w-1.5 h-[35%] bg-gradient-to-t from-cyanNeon to-cyan-200 rounded-full z-40 -translate-x-1/2 shadow-[0_0_10px_rgba(0,243,255,0.8)]"></div>
-                        
-                        <!-- Second Hand -->
-                        <div id="second-hand" class="clock-hand absolute top-[10%] left-1/2 w-0.5 h-[40%] bg-red-500 rounded-full z-50 -translate-x-1/2 shadow-[0_0_8px_rgba(239,68,68,0.9)]"></div>
-                        
-                        <!-- Center Pin -->
-                        <div class="absolute top-1/2 left-1/2 w-4 h-4 bg-gold-400 rounded-full z-50 -translate-x-1/2 -translate-y-1/2 border-2 border-slate-900 shadow-md"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Digital Display & Calendars -->
-            <div class="flex flex-col items-center justify-between space-y-5 w-full max-w-md lg:mt-1">
-                
-                <!-- Live Digital Clock Display -->
-                <div class="glass-panel px-6 py-4 rounded-3xl text-center border-gold-500/30 w-full shadow-lg">
-                    <div id="digital-clock" class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-orbitron tracking-wider text-cyanNeon neon-cyan-text">
-                        00:00:00
-                    </div>
-                    <div id="digital-ampm" class="text-xs md:text-sm font-semibold text-gold-400 mt-1.5 font-tajawal">
-                        --
-                    </div>
-                </div>
-
-                <!-- Three Calendars Display Card -->
-                <div class="glass-panel px-6 py-8 rounded-3xl w-full text-center space-y-6 border-gold-500/20 shadow-lg">
-                    
-                    <!-- 1. Gregorian Date -->
-                    <div class="flex items-center justify-center space-x-2.5 space-x-reverse text-slate-100 text-lg sm:text-xl md:text-2xl font-extrabold leading-relaxed">
-                        <i class="fa-regular fa-calendar-days text-gold-400 text-xl sm:text-2xl"></i>
-                        <span id="gregorian-date">-- ---- ----</span>
-                    </div>
-
-                    <!-- 2. Hijri Date -->
-                    <div id="hijri-container" class="pt-5 border-t border-slate-700/60 flex items-center justify-center space-x-2.5 space-x-reverse text-amber-300 text-lg sm:text-xl md:text-2xl font-extrabold leading-relaxed transition-all">
-                        <i class="fa-solid fa-moon text-gold-400 text-xl sm:text-2xl"></i>
-                        <span id="hijri-date">-- ---- ----</span>
-                    </div>
-
-                    <!-- 3. Time Travel Calendar (Past Travel) -->
-                    <div class="pt-5 border-t border-slate-700/60 flex items-center justify-center space-x-2.5 space-x-reverse text-cyanNeon text-lg sm:text-xl md:text-2xl font-extrabold leading-relaxed neon-cyan-text">
-                        <i class="fa-solid fa-hourglass-half text-gold-400 text-xl sm:text-2xl"></i>
-                        <span id="past-travel-date">--</span>
-                    </div>
-                </div>
-
-                <!-- Controls -->
-                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                    <button id="toggle-format" class="px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-gold-500/30 text-gold-400 text-xs md:text-sm font-bold transition-all shadow-md active:scale-95">
-                        نظام 12 / 24 ساعة
-                    </button>
-                    <button id="toggle-hijri" class="px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyanNeon/30 text-cyanNeon text-xs md:text-sm font-bold transition-all shadow-md active:scale-95">
-                        إخفاء الهجري
-                    </button>
-                </div>
-            </div>
-        </main>
-
-        <!-- Interactive Date Converter Tool -->
-        <section class="z-10 w-full max-w-4xl px-4 my-4">
-            <div class="glass-panel p-5 md:p-6 rounded-3xl border border-cyanNeon/30 relative overflow-hidden shadow-xl">
-                <div class="flex items-center justify-center gap-2 text-cyanNeon font-bold text-sm md:text-base mb-4">
-                    <i class="fa-solid fa-calculator text-gold-400"></i>
-                    <span id="converter-title">محول زمن الماضي التفاعلي</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Mode 1: Date to Millions of Years -->
-                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-gold-500/20 flex flex-col justify-between">
-                        <div>
-                            <label id="lbl-date-to-years" class="block text-xs md:text-sm font-semibold text-gold-300 mb-2">
-                                تحويل التاريخ إلى ملايين السنين (ابتداءً من 10 ماي 2010):
-                            </label>
-                            <input type="date" id="input-greg-date" min="2010-05-10" value="2026-11-07" class="w-full bg-slate-950 text-cyanNeon border border-cyanNeon/40 rounded-xl px-3 py-2 text-sm font-orbitron outline-none focus:border-gold-400 transition-colors">
-                        </div>
-                        <div class="mt-4 p-3 bg-slate-950/80 rounded-xl border border-cyanNeon/20 text-center">
-                            <span id="lbl-result-years" class="text-xs text-slate-400 block mb-1">النتيجة بملايين السنين:</span>
-                            <span id="result-years-val" class="text-base md:text-lg font-bold font-orbitron text-gold-400 neon-gold-text">6.025 مليون سنة</span>
-                        </div>
-                    </div>
-
-                    <!-- Mode 2: Millions of Years to Date -->
-                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-gold-500/20 flex flex-col justify-between">
-                        <div>
-                            <label id="lbl-years-to-date" class="block text-xs md:text-sm font-semibold text-cyanNeon mb-2">
-                                تحويل ملايين السنين إلى تاريخ (0.001 = يوم):
-                            </label>
-                            <div class="flex items-center gap-2">
-                                <input type="number" id="input-years-num" step="0.001" value="6.025" class="w-full bg-slate-950 text-gold-400 border border-gold-500/40 rounded-xl px-3 py-2 text-sm font-orbitron outline-none focus:border-cyanNeon transition-colors" placeholder="مثال: 6.025">
-                                <span id="unit-million" class="text-xs text-slate-300 font-bold whitespace-nowrap">مليون سنة</span>
-                            </div>
-                        </div>
-                        <div class="mt-4 p-3 bg-slate-950/80 rounded-xl border border-gold-500/20 text-center">
-                            <span id="lbl-result-date" class="text-xs text-slate-400 block mb-1">التاريخ الموافق:</span>
-                            <span id="result-date-val" class="text-base md:text-lg font-bold font-tajawal text-cyanNeon neon-cyan-text">07 نوفمبر 2026</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Researcher Theory Insight Box -->
-        <section class="z-10 w-full max-w-4xl px-4 my-4">
-            <div class="glass-panel p-4 md:p-6 rounded-3xl border border-gold-500/30 text-center relative overflow-hidden shadow-xl">
-                <div class="absolute -top-10 -right-10 w-24 h-24 bg-gold-500/10 rounded-full blur-xl pointer-events-none"></div>
-                <div class="flex items-center justify-center gap-2 text-gold-400 font-bold text-sm md:text-base mb-2">
-                    <i class="fa-solid fa-lightbulb text-cyanNeon"></i>
-                    <span id="theory-title">رؤية ونظرية الباحث</span>
-                </div>
-                <p id="theory-paragraph" class="text-xs md:text-sm text-slate-200 leading-relaxed font-tajawal text-justify md:text-center">
-                    يرى الباحث محمد بوحميدة أن سفر الأرض إلى محطات من ماضيها هو السبب الرئيسي والكبير لتغير المناخ الدولي (مع عدم إنكار أن للأنشطة البشرية دور في تغير المناخ لكنه ليس بالشيء الكبير جدا) أي أننا نشهد اليوم مناخا شبيها بالمناخ الذي كانت عليه الأرض قبل ملايين السنين، ويضيف الباحث أن هذا السفر إلى الماضي سيحفز وينشط ويقوي جهاز مناعة جسم الإنسان في قادم الأيام لجعله يتغلب على أمراض مستعصية والتي منها السرطان وأيضا ستتحسن حالة ذوي الاحتياجات الخاصة نتيجة هذه الاستدارة للزمان.
-                </p>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="z-10 text-center pb-3 mt-2 flex flex-col items-center gap-2">
-            <!-- Visitor Counter Badge -->
-            <div class="glass-panel px-4 py-1.5 rounded-full border border-cyanNeon/30 inline-flex items-center gap-2 text-xs sm:text-sm shadow-[0_0_15px_rgba(0,243,255,0.15)]">
-                <i class="fa-solid fa-eye text-cyanNeon animate-pulse"></i>
-                <span id="visitor-label" class="text-slate-300 font-semibold">عدد زيارات الساعة:</span>
-                <span id="visitor-count" class="font-orbitron font-bold text-gold-400 tracking-wider">...</span>
-            </div>
-
-            <p id="footer-text" class="text-[10px] sm:text-xs text-slate-400 font-mono tracking-widest">
-                MOHAMED BOUHAMIDA RESEARCH CLOCK &bull; AIN SEFRA, ALGERIA
-            </p>
-        </footer>
-
-        <!-- Application Logic Script -->
-        <script type="module">
-            import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-            import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-            import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-            let is24HourFormat = false;
-            let isHijriVisible = true;
-            let currentLang = 'ar';
-
-            // Safe DOM text setter helper
-            function setElementText(id, text) {
-                const el = document.getElementById(id);
-                if (el) el.innerText = text;
-            }
-
-            // Translations Dictionary for 14 Languages
-            const i18n = {
-                ar: {
-                    dir: 'rtl',
-                    topBanner: 'الكون في رحلة عودة إلى الماضي، كل يومٍ يمرّ انطلاقا من 10 ماي 2010 يُعيد الأرض ألف عامٍ إلى الماضي. تابع الرحلة لحظة بلحظة، وحوّل أيّ تاريخ إلى سنوات في الماضي.',
-                    topSubBanner: 'نحن نعيش اليوم مناخا شبيها بالذي كانت عليه الأرض قبل 6 مليون سنة، ترقبوا معي في قادم الأيام تحسن جهاز مناعة جسم الإنسان (تحفيزه و تنشيطه و تقويته) نتيجة هذا السفر إلى الماضي (استدارة الزمان).',
-                    topDesignDate: 'صممت هذه الساعة يوم 12 نوفمبر 2026.',
-                    title: 'الباحث في نظريات الأعداد وفي أحداث النهاية',
-                    name: 'محمد بوحميدة',
-                    birthYear: 'مولود في 1969',
-                    location: 'عين الصفراء • ولاية النعامة • الجزائر',
-                    dialRoleTop: 'باحث في النظريات على الأعداد',
-                    dialRoleBottom: 'مهتم بأحداث و علوم نهاية الزمان',
-                    formatBtn: 'نظام 12 / 24 ساعة',
-                    hideHijri: 'إخفاء الهجري',
-                    showHijri: 'إظهار الهجري',
-                    pm: 'مساءً (PM)',
-                    am: 'صباحاً (AM)',
-                    hours24: 'توقيت 24 ساعة',
-                    pastTravel: 'مليون سنة في الماضي',
-                    yearsInPastUnit: 'سنة في الماضي',
-                    converterTitle: 'محول زمن الماضي التفاعلي',
-                    lblDateToYears: 'تحويل التاريخ إلى ملايين السنين (ابتداءً من 10 ماي 2010):',
-                    lblYearsToDate: 'تحويل ملايين السنين إلى تاريخ (0.001 = يوم):',
-                    unitMillion: 'مليون سنة',
-                    lblResultYears: 'النتيجة بملايين السنين في الماضي:',
-                    lblResultDate: 'التاريخ الموافق:',
-                    minDateError: 'التاريخ يجب أن يكون 10 ماي 2010 أو بعده',
-                    theoryTitle: 'رؤية ونظرية الباحث',
-                    theoryText: 'يرى الباحث محمد بوحميدة أن سفر الأرض إلى محطات من ماضيها هو السبب الرئيسي والكبير لتغير المناخ الدولي (مع عدم إنكار أن للأنشطة البشرية دور في تغير المناخ لكنه ليس بالشيء الكبير جدا) أي أننا نشهد اليوم مناخا شبيها بالمناخ الذي كانت عليه الأرض قبل ملايين السنين، ويضيف الباحث أن هذا السفر إلى الماضي سيحفز وينشط ويقوي جهاز مناعة جسم الإنسان في قادم الأيام لجعله يتغلب على أمراض مستعصية والتي منها السرطان وأيضا ستتحسن حالة ذوي الاحتياجات الخاصة نتيجة هذه الاستدارة للزمان.',
-                    visitorLabel: 'عدد زيارات الساعة:',
-                    footer: 'ساعة أبحاث محمد بوحميدة • عين الصفراء، الجزائر',
-                    locale: 'ar-DZ'
-                },
-                en: {
-                    dir: 'ltr',
-                    topBanner: 'The universe is on a journey back to the past; every passing day starting from May 10, 2010 takes Earth a thousand years back. Follow the journey moment by moment, and convert any date into years in the past.',
-                    topSubBanner: 'Today we live in a climate similar to that of Earth 6 million years ago; stay tuned with me in the coming days for the improvement of the human immune system (its stimulation, activation, and strengthening) as a result of this journey to the past (the turning of time).',
-                    topDesignDate: 'This clock was designed on November 12, 2026.',
-                    title: 'Researcher in Number Theory & End-Time Events',
-                    name: 'Mohamed BOUHAMIDA',
-                    birthYear: 'Born in 1969',
-                    location: 'Ain Sefra • Naama Province • Algeria',
-                    dialRoleTop: 'Researcher in Number Theory',
-                    dialRoleBottom: 'Interested in End-Time Events & Sciences',
-                    formatBtn: '12 / 24 Hour Format',
-                    hideHijri: 'Hide Hijri',
-                    showHijri: 'Show Hijri',
-                    pm: 'PM',
-                    am: 'AM',
-                    hours24: '24-Hour Time',
-                    pastTravel: 'Million Years in the Past',
-                    yearsInPastUnit: 'Years in the Past',
-                    converterTitle: 'Interactive Past Time Converter',
-                    lblDateToYears: 'Convert Date to Million Years (From May 10, 2010):',
-                    lblYearsToDate: 'Convert Million Years to Date (0.001 = 1 day):',
-                    unitMillion: 'Million Yrs',
-                    lblResultYears: 'Result in Million Years in Past:',
-                    lblResultDate: 'Corresponding Date:',
-                    minDateError: 'Date must be May 10, 2010 or later',
-                    theoryTitle: "Researcher's Vision & Theory",
-                    theoryText: 'Researcher Mohamed BOUHAMIDA posits that Earth’s journey into stages of its past is the primary and major cause of global climate change (without denying human activities play a role, though minor). Thus, today we experience a climate similar to millions of years ago. He adds that this time cycle will boost and strengthen the human immune system, overcoming incurable diseases such as cancer, while improving the condition of people with special needs as time turns.',
-                    visitorLabel: 'Clock Visits:',
-                    footer: 'MOHAMED BOUHAMIDA RESEARCH CLOCK • AIN SEFRA, ALGERIA',
-                    locale: 'en-US'
-                },
-                fr: {
-                    dir: 'ltr',
-                    topBanner: 'L\'univers est dans un voyage de retour vers le passé ; chaque jour qui passe à partir du 10 mai 2010 ramène la Terre mille ans en arrière. Suivez le voyage instant après instant et convertissez n\'importe quelle date en années dans le passé.',
-                    topSubBanner: 'Nous vivons aujourd\'hui un climat similaire à celui de la Terre il y a 6 millions d\'années ; attendez avec moi dans les jours à venir l\'amélioration du système immunitaire humain (sa stimulation, son activation et son renforcement) suite à ce voyage vers le passé (le retournement du temps).',
-                    topDesignDate: 'Cette horloge a été conçue le 12 novembre 2026.',
-                    title: 'Chercheur en Théorie des Nombres & Événements de la Fin des Temps',
-                    name: 'Mohamed BOUHAMIDA',
-                    birthYear: 'Né en 1969',
-                    location: 'Aïn Séfra • Wilaya de Naâma • Algérie',
-                    dialRoleTop: 'Chercheur en Théorie des Nombres',
-                    dialRoleBottom: 'Intéressé par les Sciences de la Fin des Temps',
-                    formatBtn: 'Format 12 / 24H',
-                    hideHijri: 'Masquer Hégirien',
-                    showHijri: 'Afficher Hégirien',
-                    pm: 'PM',
-                    am: 'AM',
-                    hours24: 'Format 24 Heures',
-                    pastTravel: 'Millions d\'années dans le passé',
-                    yearsInPastUnit: 'Années dans le passé',
-                    converterTitle: 'Convertisseur Temporel du Passé Interactif',
-                    lblDateToYears: 'Convertir une date en millions d\'années (Dès le 10 mai 2010):',
-                    lblYearsToDate: 'Convertir des millions d\'années en date (0,001 = 1 jour):',
-                    unitMillion: 'Millions d\'années',
-                    lblResultYears: 'Résultat en millions d\'années dans le passé:',
-                    lblResultDate: 'Date correspondante:',
-                    minDateError: 'La date doit être à partir du 10 mai 2010',
-                    theoryTitle: "Vision et théorie du chercheur",
-                    theoryText: "Le chercheur Mohamed BOUHAMIDA estime que le voyage de la Terre vers son passé est la cause principale du changement climatique mondial (sans nier le rôle mineur de l'activité humaine). Nous connaissons ainsi un climat similaire à celui d'il y a des millions d'années. Il ajoute que ce retour dans le temps stimulera le système immunitaire humain pour vaincre des maladies incurables comme le cancer et améliorera l'état des personnes à besoins spécifiques.",
-                    visitorLabel: 'Visites de l’horloge :',
-                    footer: 'HORLOGE DE RECHERCHE MOHAMED BOUHAMIDA • AÏN SÉFRA, ALGÉRIE',
-                    locale: 'fr-FR'
-                },
-                es: {
-                    dir: 'ltr',
-                    topBanner: 'El universo está en un viaje de regreso al pasado; cada día que pasa a partir del 10 de mayo de 2010 devuelve a la Tierra mil años atrás. Sigue el viaje momento a momento y convierte cualquier fecha en años en el pasado.',
-                    topSubBanner: 'Hoy vivimos un clima similar al que tenía la Tierra hace 6 millones de años; esperen conmigo en los próximos días la mejora del sistema inmunológico humano (su estimulación, activación y fortalecimiento) como resultado de este viaje al pasado (el giro del tiempo).',
-                    topDesignDate: 'Este reloj fue diseñado el 12 de noviembre de 2026.',
-                    title: 'Investigador en Teoría de Números y Eventos del Fin de los Tiempos',
-                    name: 'Mohamed BOUHAMIDA',
-                    birthYear: 'Nacido en 1969',
-                    location: 'Ain Sefra • Provincia de Naama • Argelia',
-                    dialRoleTop: 'Investigador en Teoría de Números',
-                    dialRoleBottom: 'Interesado en Eventos del Fin de los Tiempos',
-                    formatBtn: 'Formato 12 / 24 Horas',
-                    hideHijri: 'Ocultar Hégira',
-                    showHijri: 'Mostrar Hégira',
-                    pm: 'PM',
-                    am: 'AM',
-                    hours24: 'Formato 24 Horas',
-                    pastTravel: 'Millones de Años en el Pasado',
-                    yearsInPastUnit: 'Años en el Pasado',
-                    converterTitle: 'Convertidor Temporal del Pasado Interactivo',
-                    lblDateToYears: 'Convertir Fecha a Millones de Años (Desde 10 Mayo 2010):',
-                    lblYearsToDate: 'Convertir Millones de Años a Fecha (0.001 = 1 día):',
-                    unitMillion: 'Millones de Años',
-                    lblResultYears: 'Resultado en Millones de Años en el Pasado:',
-                    lblResultDate: 'Fecha Correspondiente:',
-                    minDateError: 'La fecha debe ser a partir del 10 de mayo de 2010',
-                    theoryTitle: 'Visión y Teoría del Investigador',
-                    theoryText: 'El investigador Mohamed BOUHAMIDA sostiene que el viaje de la Tierra a etapas de su pasado es la causa principal del cambio climático global (sin negar un rol menor de la actividad humana). Así, presenciamos un clima similar al de hace millones de años. Agrega que este ciclo temporal fortalecerá el sistema inmunológico humano para superar enfermedades incurables como el cáncer y mejorará la condición de las personas con necesidades especiales.',
-                    visitorLabel: 'Visitas al reloj:',
-                    footer: 'RELOJ DE INVESTIGACIÓN MOHAMED BOUHAMIDA • AIN SEFRA, ARGELIA',
-                    locale: 'es-ES'
-                },
-                de: {
-                    dir: 'ltr',
-                    topBanner: 'Das Universum befindet sich auf einer Reise zurück in die Vergangenheit; jeder vergehende Tag ab dem 10. Mai 2010 bringt die Erde tausend Jahre zurück. Verfolgen Sie die Reise Augenblick für Augenblick und rechnen Sie jedes Datum in Jahre der Vergangenheit um.',
-                    topSubBanner: 'Wir erleben heute ein Klima, das dem der Erde vor 6 Millionen Jahren ähnelt; erwarten Sie mit mir in den kommenden Tagen eine Verbesserung des menschlichen Immunsystems (seine Stimulierung, Aktivierung und Stärkung) infolge dieser Reise in die Vergangenheit (die Umkehr der Zeit).',
-                    topDesignDate: 'Diese Uhr wurde am 12. November 2026 entworfen.',
-                    title: 'Forscher für Zahlentheorie & Endzeit-Ereignisse',
-                    name: 'Mohamed BOUHAMIDA',
-                    birthYear: 'Geboren 1969',
-                    location: 'Ain Sefra • Provinz Naama • Algerien',
-                    dialRoleTop: 'Forscher für Zahlentheorie',
-                    dialRoleBottom: 'Interessiert an Endzeit-Wissenschaften',
-                    formatBtn: '12 / 24 Stunden Format',
-                    hideHijri: 'Hidschri ausblenden',
-                    showHijri: 'Hidschri anzeigen',
-                    pm: 'PM',
-                    am: 'AM',
-                    hours24: '24-Stunden-Format',
-                    pastTravel: 'Millionen Jahre in der Vergangenheit',
-                    yearsInPastUnit: 'Jahre in der Vergangenheit',
-                    converterTitle: 'Interaktiver Vergangenheits-Zeitrechner',
-                    lblDateToYears: 'Datum in Millionen Jahre umrechnen (Ab 10. Mai 2010):',
-                    lblYearsToDate: 'Millionen Jahre in Datum umrechnen (0,001 = 1 Tag):',
-                    unitMillion: 'Mio. Jahre',
-                    lblResultYears: 'Ergebnis in Millionen Jahren in Vergangenheit:',
-                    lblResultDate: 'Entsprechendes Datum:',
-                    minDateError: 'Datum muss ab dem 10. Mai 2010 sein',
-                    theoryTitle: 'Vision und Theorie des Forschers',
-                    theoryText: 'Der Forscher Mohamed BOUHAMIDA vertritt die Auffassung, dass die Reise der Erde in Stationen ihrer Vergangenheit die Hauptursache für den globalen Klimawandel ist. Wir erleben heute ein Klima wie vor Millionen von Jahren. Er fügt hinzu, dass dieser Zeitkreislauf das menschliche Immunsystem stärken wird, um unheilbare Krankheiten wie Krebs zu besiegen und die Lebensqualität von Menschen mit besonderen Bedürfnissen zu verbessern.',
-                    visitorLabel: 'Uhr-Besuche:',
-                    footer: 'FORSCHUNGSUHR MOHAMED BOUHAMIDA • AIN SEFRA, ALGERIEN',
-                    locale: 'de-DE'
-                },
-                zh: {
-                    dir: 'ltr',
-                    topBanner: '宇宙正处于重返过去的旅程中，自2010年5月10日起，每过一天，地球就会回到一千年前。时刻追踪这段旅程，并将任何日期转换为过去的年份。',
-                    topSubBanner: '我们今天所处的气候与600万年前的地球相似；请与我共同期待在未来的日子里，由于这场重返过去的旅程（时间的轮回），人体免疫系统将得到改善（激发、激活和增强）。',
-                    topDesignDate: '本时钟设计于2026年11月12日。',
-                    title: '数论与末世事件研究员',
-                    name: 'Mohamed BOUHAMIDA (穆罕默德·布哈米达)',
-                    birthYear: '1969年出生',
-                    location: '阿恩塞夫拉 • 纳马省 • 阿尔及利亚',
-                    dialRoleTop: '数论研究员',
-                    dialRoleBottom: '致力于末世事件与科学研究',
-                    formatBtn: '12 / 24 小时制',
-                    hideHijri: '隐藏伊斯兰历',
-                    showHijri: '显示伊斯兰历',
-                    pm: '下午 (PM)',
-                    am: '上午 (AM)',
-                    hours24: '24小时制',
-                    pastTravel: '百万年前',
-                    yearsInPastUnit: '年前',
-                    converterTitle: '互动过去时间转换器',
-                    lblDateToYears: '将日期转换为百万年（从2010年5月10日起）：',
-                    lblYearsToDate: '将百万年转换为日期（0.001 = 1天）：',
-                    unitMillion: '百万年',
-                    lblResultYears: '过去百万年计算结果：',
-                    lblResultDate: '对应日期：',
-                    minDateError: '日期必须为2010年5月10日或之后',
-                    theoryTitle: '研究员的理论与构想',
-                    theoryText: '研究员穆罕默德·布哈米达认为，地球走向其过去的各个阶段是全球气候变化的主要原因（不否认人类活动有微小影响）。今天我们所经历的气候类似于数百万年前的气候。他补充说，这种时间的重塑将增强人体免疫系统，克服包括癌症在内的顽疾，并改善特殊需求人群的状况。',
-                    visitorLabel: '时钟访问次数：',
-                    footer: 'MOHAMED BOUHAMIDA 研究时钟 • 阿尔及利亚阿恩塞夫拉',
-                    locale: 'zh-CN'
-                },
-                hi: {
-                    dir: 'ltr',
-                    topBanner: 'ब्रह्मांड अतीत की ओर वापसी की यात्रा पर है; 10 मई 2010 से बीतने वाला हर दिन पृथ्वी को एक हजार साल पीछे ले जाता है। पल-पल इस यात्रा का अनुसरण करें, और किसी भी तिथि को अतीत के वर्षों में बदलें।',
-                    topSubBanner: 'आज हम 60 लाख साल पहले की पृथ्वी जैसी जलवायु में रह रहे हैं; अतीत की इस यात्रा (समय के पलटने) के परिणामस्वरूप आने वाले दिनों में मानव प्रतिरक्षा प्रणाली में सुधार (उत्तेजना, सक्रियण और मजबूती) की प्रतीक्षा करें।',
-                    topDesignDate: 'यह घड़ी 12 नवंबर 2026 को डिज़ाइन की गई थी।',
-                    title: 'संख्या सिद्धांत और अंत समय की घटनाओं के शोधकर्ता',
-                    name: 'Mohamed BOUHAMIDA (मोहम्मद बोहमिला)',
-                    birthYear: '1969 में जन्मे',
-                    location: 'ऐन सेफरा • नामा प्रांत • अल्जीरिया',
-                    dialRoleTop: 'संख्या सिद्धांत में शोधकर्ता',
-                    dialRoleBottom: 'अंत समय की घटनाओं और विज्ञान में रुचि',
-                    formatBtn: '12 / 24 घंटे का प्रारूप',
-                    hideHijri: 'हिजरी छिपाएं',
-                    showHijri: 'हिजरी दिखाएं',
-                    pm: 'अपराह्न (PM)',
-                    am: 'पूर्वाह्न (AM)',
-                    hours24: '24-घंटे का प्रारूप',
-                    pastTravel: 'दस लाख साल अतीत में',
-                    yearsInPastUnit: 'साल अतीत में',
-                    converterTitle: 'इंटरएक्टिव अतीत समय परिवर्तक',
-                    lblDateToYears: 'तिथि को 10 लाख वर्षों में बदलें (10 मई 2010 से):',
-                    lblYearsToDate: '10 लाख वर्षों को तिथि में बदलें (0.001 = 1 दिन):',
-                    unitMillion: 'दस लाख वर्ष',
-                    lblResultYears: 'अतीत में दस लाख वर्षों में परिणाम:',
-                    lblResultDate: 'तदनुरूपी तिथि:',
-                    minDateError: 'तिथि 10 मई 2010 या उसके बाद की होनी चाहिए',
-                    theoryTitle: 'शोधकर्ता की दृष्टि और सिद्धांत',
-                    theoryText: 'शोधकर्ता मोहम्मद बोहमिला का मानना ​​है कि पृथ्वी की इसके अतीत के चरणों की यात्रा वैश्विक जलवायु परिवर्तन का मुख्य कारण है (मानव गतिविधियों की मामूली भूमिका से इंकार किए बिना)। हम लाखों साल पहले की जलवायु देख रहे हैं। उन्होंने आगे कहा कि समय का यह चक्र मानव प्रतिरक्षा प्रणाली को मजबूत करेगा, जिससे कैंसर जैसी बीमारियों पर विजय प्राप्त होगी और विशेष आवश्यकताओं वाले लोगों की स्थिति में सुधार होगा।',
-                    visitorLabel: 'घड़ी की कुल विज़िट:',
-                    footer: 'मोहम्मद बोहमिला अनुसंधान घड़ी • ऐन सेफरा, अल्जीरिया',
-                    locale: 'hi-IN'
-                },
-                ru: {
-                    dir: 'ltr',
-                    topBanner: 'Вселенная совершает путешествие назад в прошлое; каждый прошедший день, начиная с 10 мая 2010 года, возвращает Землю на тысячу лет назад. Следите за путешествием мгновение за мгновением и переводите любую дату в годы прошлого.',
-                    topSubBanner: 'Сегодня мы живем в климате, похожем на тот, что был на Земле 6 миллионов лет назад; ожидайте вместе со мной в ближайшие дни укрепления иммунной системы человека (её стимуляции и активации) в результате этого путешествия в прошлое (поворота времени).',
-                    topDesignDate: 'Эти часы были созданы 12 ноября 2026 года.',
-                    title: 'Исследователь теории чисел и событий конца времен',
-                    name: 'Mohamed BOUHAMIDA (Мохамед Бухамида)',
-                    birthYear: 'Родился в 1969 г.',
-                    location: 'Айн-Сефра • Провинция Наама • Алжир',
-                    dialRoleTop: 'Исследователь теории чисел',
-                    dialRoleBottom: 'Наука и события конца времен',
-                    formatBtn: 'Формат 12 / 24 часа',
-                    hideHijri: 'Скрыть Хиджру',
-                    showHijri: 'Показать Хиджру',
-                    pm: 'PM',
-                    am: 'AM',
-                    hours24: '24-часовой формат',
-                    pastTravel: 'миллионов лет в прошлом',
-                    yearsInPastUnit: 'лет в прошлом',
-                    converterTitle: 'Интерактивный конвертер времени прошлого',
-                    lblDateToYears: 'Перевод даты в миллионы лет (с 10 мая 2010 года):',
-                    lblYearsToDate: 'Перевод миллионов лет в дату (0.001 = 1 день):',
-                    unitMillion: 'млн лет',
-                    lblResultYears: 'Результат в миллионах лет в прошлом:',
-                    lblResultDate: 'Соответствующая дата:',
-                    minDateError: 'Дата должна быть не ранее 10 мая 2010 года',
-                    theoryTitle: 'Взгляд и теория исследователя',
-                    theoryText: 'Исследователь Мохамед Бухамида считает, что путешествие Земли в этапы её прошлого является главной причиной глобального изменения климата. Сегодня мы наблюдаем климат, похожий на тот, что был миллионы лет назад. Он добавляет, что этот циклический поворот времени активизирует иммунную систему человека для победы над неизлечимыми болезнями, включая рак, и улучшит состояние людей с ограниченными возможностями.',
-                    visitorLabel: 'Посещений часов:',
-                    footer: 'ИССЛЕДОВАТЕЛЬСКИЕ ЧАСЫ МОХАМЕДА БУХАМИДЫ • АЙН-СЕФРА, АЛЖИР',
-                    locale: 'ru-RU'
-                },
-                ja: {
-                    dir: 'ltr',
-                    topBanner: '宇宙は過去へと戻る旅の途上にあります。2010年5月10日以降、一日過ぎるごとに地球は千年過去へと戻ります。刻一刻とその旅を追い、あらゆる日付を過去の年数へと変換しましょう。',
-                    topSubBanner: '私たちは今日、600万年前の地球と似た気候の中で暮らしています。この過去への旅（時の反転）の結果として、今後人間の免疫システムが改善（刺激・活性化・強化）されるのを私と共に期待してください。',
-                    topDesignDate: 'この時計は2026年11月12日に設計されました。',
-                    title: '数論および終末事象の研究者',
-                    name: 'Mohamed BOUHAMIDA (モハメド・ブーハミダ)',
-                    birthYear: '1969年生まれ',
-                    location: 'アインセフラ • 拿马省 • アルジェリア',
-                    dialRoleTop: '数論研究者',
-                    dialRoleBottom: '終末事象と科学の研究',
-                    formatBtn: '12 / 24 時間表示',
-                    hideHijri: 'ヒジュラ暦を隠す',
-                    showHijri: 'ヒジュラ暦を表示',
-                    pm: '午後 (PM)',
-                    am: '午前 (AM)',
-                    hours24: '24時間 modal',
-                    pastTravel: '百万年前',
-                    yearsInPastUnit: '年前',
-                    converterTitle: 'インタラクティブ過去時間コンバーター',
-                    lblDateToYears: '日付を百万年に変換（2010年5月10日以降）：',
-                    lblYearsToDate: '百万年を日付に変換（0.001 = 1日）：',
-                    unitMillion: '百万年',
-                    lblResultYears: '過去の百万年計算結果：',
-                    lblResultDate: '対応する日付：',
-                    minDateError: '日付は2010年5月10日以降である必要があります',
-                    theoryTitle: '研究者のビジョンと理論',
-                    theoryText: '研究者モハメド・ブーハミダ氏は、地球が過去の段階へ巡ることが世界的な気候変動の主要な原因であると考えています。今日私たちが経験している気候は数百万年前のものと似ています。時間の反転により人間の免疫系が活性化され、がんなどの難病を克服し、特別なニーズを持つ人々の状態も改善されると述べています。',
-                    visitorLabel: '時計の訪問数：',
-                    footer: 'MOHAMED BOUHAMIDA 研究時計 • アルジェリア・アインセフラ',
-                    locale: 'ja-JP'
-                },
-                it: {
-                    dir: 'ltr',
-                    topBanner: 'L\'universo è in un viaggio di ritorno al passato; ogni giorno che passa a partire dal 10 maggio 2010 riporta la Terra indietro di mille anni. Segui il viaggio istante per istante e converti qualsiasi data in anni nel passato.',
-                    topSubBanner: 'Viviamo oggi un clima simile a quello che la Terra aveva 6 milioni di anni fa; attendete con me nei prossimi giorni il miglioramento del sistema immunitario umano (la sua stimolazione, attivazione e rafforzamento) a seguito di questo viaggio nel passato (la svolta del tempo).',
-                    topDesignDate: 'Questo orologio è stato progettato il 12 novembre 2026.',
-                    title: 'Ricercatore in Teoria dei Numeri ed Eventi della Fine dei Tempi',
-                    name: 'Mohamed BOUHAMIDA',
-                    birthYear: 'Nato nel 1969',
-                    location: 'Ain Sefra • Provincia di Naama • Algeria',
-                    dialRoleTop: 'Ricercatore in Teoria dei Numeri',
-                    dialRoleBottom: 'Scienze ed Eventi della Fine dei Tempi',
-                    formatBtn: 'Formato 12 / 24 Ore',
-                    hideHijri: 'Nascondi Egira',
-                    showHijri: 'Mostra Egira',
-                    pm: 'PM',
-                    am: 'AM',
-                    hours24: 'Formato 24 Ore',
-                    pastTravel: 'Milioni di Anni nel Passato',
-                    yearsInPastUnit: 'Anni nel Passato',
-                    converterTitle: 'Convertitore Temporale del Passato Interattivo',
-                    lblDateToYears: 'Converti data in milioni di anni (Dal 10 maggio 2010):',
-                    lblYearsToDate: 'Converti milioni di anni in data (0.001 = 1 giorno):',
-                    unitMillion: 'Milioni di anni',
-                    lblResultYears: 'Risultato in milioni di anni nel passato:',
-                    lblResultDate: 'Data corrispondente:',
-                    minDateError: 'La data deve essere dal 10 maggio 2010 in poi',
-                    theoryTitle: 'Visione e Teoria del Ricercatore',
-                    theoryText: 'Il ricercatore Mohamed BOUHAMIDA ritiene che il viaggio della Terra verso fasi del suo passato sia la causa principale del cambiamento climatico globale. Oggi assistiamo a un clima simile a quello di milioni di anni fa. Aggiunge che questo ciclo temporale stimolerà il sistema immunitario umano per superare malattie incurabili come il cancro e migliorerà la condizione delle persone con esigenze speciali.',
-                    visitorLabel: 'Visite all’orologio:',
-                    footer: 'OROLOGIO DI RICERCA MOHAMED BOUHAMIDA • AIN SEFRA, ALGERIA',
-                    locale: 'it-IT'
-                },
-                sv: {
-                    dir: 'ltr',
-                    topBanner: 'Universum är på en resa tillbaka till det förflutna; varje dag som går från och med den 10 maj 2010 för jorden tusen år tillbaka. Följ resan ögonblick för ögonblick och omvandla valfritt datum till år i det förflutna.',
-                    topSubBanner: 'Vi lever idag i ett klimat som liknar det jorden hade för 6 miljoner år sedan; se fram emot tillsammans med mig under de kommande dagarna hur människans immunförsvar förbättras (stimuleras, aktiveras och stärks) till följd av denna resa till det förflutna (tidens vändning).',
-                    topDesignDate: 'Denna klocka designades den 12 november 2026.',
-                    title: 'Forskare i talteori & sluttidshändelser',
-                    name: 'Mohamed BOUHAMIDA',
-                    birthYear: 'Född 1969',
-                    location: 'Ain Sefra • Naama-provinsen • Algeriet',
-                    dialRoleTop: 'Forskare i talteori',
-                    dialRoleBottom: 'Sluttidshändelser & vetenskap',
-                    formatBtn: '12 / 24-timmarsformat',
-                    hideHijri: 'Dölj Hijri',
-                    showHijri: 'Visa Hijri',
-                    pm: 'E.M.',
-                    am: 'F.M.',
-                    hours24: '24-timmarsvisning',
-                    pastTravel: 'Miljoner år i det förflutna',
-                    yearsInPastUnit: 'År i det förflutna',
-                    converterTitle: 'Interaktiv förfluten tid-omvandlare',
-                    lblDateToYears: 'Omvandla datum till miljoner år (Från 10 maj 2010):',
-                    lblYearsToDate: 'Omvandla miljoner år till datum (0.001 = 1 dag):',
-                    unitMillion: 'Miljoner år',
-                    lblResultYears: 'Resultat i miljoner år i det förflutna:',
-                    lblResultDate: 'Motsvarande datum:',
-                    minDateError: 'Datum måste vara från 10 maj 2010 eller senare',
-                    theoryTitle: 'Forskarens vision och teori',
-                    theoryText: 'Forskaren Mohamed BOUHAMIDA anser att jordens resa till stadier av sitt förflutna är den främsta orsaken till den globala klimatförändringen. Vi upplever idag ett klimat som liknar det för miljoner år sedan. Han tillägger att denna tidscykel kommer att stärka det mänskliga immunsystemet för att övervinna obotliga sjukdomar som cancer och förbättra tillståndet för personer med särskilda behov.',
-                    visitorLabel: 'Besök på klockan:',
-                    footer: 'MOHAMED BOUHAMIDA FORSKNINGSUR • AIN SEFRA, ALGERIET',
-                    locale: 'sv-SE'
-                },
-                tr: {
-                    dir: 'ltr',
-                    topBanner: 'Evren geçmişe doğru bir dönüş yolculuğunda; 10 Mayıs 2010\'dan itibaren geçen her gün Dünya\'yı bin yıl geriye götürüyor. Yolculuğu anbean takip edin ve herhangi bir tarihi geçmişteki yıllara dönüştürün.',
-                    topSubBanner: 'Bugün Dünya\'nın 6 milyon yıl önceki iklimine benzer bir iklim yaşıyoruz; geçmişe yapılan bu yolculuğun (zamanın dönüşünün) bir sonucu olarak önümüzdeki günlerde insan bağışıklık sisteminin iyileşmesini (uyarılmasını, aktive olmasını ve güçlenmesini) benimle birlikte bekleyin.',
-                    topDesignDate: 'Bu saat 12 Kasım 2026 tarihinde tasarlanmıştır.',
-                    title: 'Sayılar Teorisi ve Ahir Zaman Olayları Araştırmacısı',
-                    name: 'Mohamed BOUHAMIDA',
-                    birthYear: '1969 doğumlu',
-                    location: 'Ayn Sefra • Naama Vilayeti • Cezayir',
-                    dialRoleTop: 'Sayılar Teorisi Araştırmacısı',
-                    dialRoleBottom: 'Ahir Zaman Olayları ve İlimleri',
-                    formatBtn: '12 / 24 Saat Formatı',
-                    hideHijri: 'Hicri Gizle',
-                    showHijri: 'Hicri Göster',
-                    pm: 'Ö.S.',
-                    am: 'Ö.Ö.',
-                    hours24: '24-Saat Formatı',
-                    pastTravel: 'Milyon Yıl Geçmişte',
-                    yearsInPastUnit: 'Yıl Geçmişte',
-                    converterTitle: 'Etkileşimli Geçmiş Zaman Dönüştürücüsü',
-                    lblDateToYears: 'Tarihi Milyon Yıla Dönüştür (10 Mayıs 2010\'dan itibaren):',
-                    lblYearsToDate: 'Milyon Yılı Tarihe Dönüştür (0.001 = 1 gün):',
-                    unitMillion: 'Milyon Yıl',
-                    lblResultYears: 'Geçmişteki Milyon Yıl Sonucu:',
-                    lblResultDate: 'Karşılık Gelen Tarih:',
-                    minDateError: 'Tarih 10 Mayıs 2010 veya sonrası olmalıdır',
-                    theoryTitle: 'Araştırmacının Görüşü ve Teorisi',
-                    theoryText: 'Araştırmacı Mohamed BOUHAMIDA, Dünya\'nın geçmişine doğru yolculuğunun küresel iklim değişikliğinin ana nedeni olduğuna inanmaktadır. Bugün milyonlarca yıl önceki iklime benzer bir iklime tanıklık ediyoruz. Zamanın bu dönüşünün, insan bağışıklık sistemini güçlendirerek kanser gibi amansız hastalıkların üstesinden geleceğini ve özel gereksinimli bireylerin durumunu iyileştireceğini ekliyor.',
-                    visitorLabel: 'Saat Ziyaretleri:',
-                    footer: 'MOHAMED BOUHAMIDA ARAŞTIRMA SAATİ • AYN SEFRA, CEZAYİR',
-                    locale: 'tr-TR'
-                },
-                pt: {
-                    dir: 'ltr',
-                    topBanner: 'O universo está em uma jornada de volta ao passado; cada dia que passa a partir de 10 de maio de 2010 leva a Terra mil anos para trás. Acompanhe a jornada momento a momento e converta qualquer data em anos no passado.',
-                    topSubBanner: 'Vivemos hoje um clima semelhante ao que a Terra tinha há 6 milhões de anos; aguardem comigo nos próximos dias a melhoria do sistema imunológico humano (seu estímulo, ativação e fortalecimento) como resultado desta viagem ao passado (a virada do tempo).',
-                    topDesignDate: 'Este relógio foi projetado em 12 de novembro de 2026.',
-                    title: 'Pesquisador em Teoria dos Números e Eventos do Fim dos Tempos',
-                    name: 'Mohamed BOUHAMIDA',
-                    birthYear: 'Nascido em 1969',
-                    location: 'Ain Sefra • Província de Naama • Argélia',
-                    dialRoleTop: 'Pesquisador em Teoria dos Números',
-                    dialRoleBottom: 'Eventos e Ciências do Fim dos Tempos',
-                    formatBtn: 'Formato 12 / 24 Horas',
-                    hideHijri: 'Ocultar Hijri',
-                    showHijri: 'Mostrar Hijri',
-                    pm: 'PM',
-                    am: 'AM',
-                    hours24: 'Formato 24 Horas',
-                    pastTravel: 'Milhões de Anos no Passado',
-                    yearsInPastUnit: 'Anos no Passado',
-                    converterTitle: 'Conversor Interativo de Tempo do Passado',
-                    lblDateToYears: 'Converter data em milhões de anos (A partir de 10 maio 2010):',
-                    lblYearsToDate: 'Converter milhões de anos em data (0.001 = 1 dia):',
-                    unitMillion: 'Milhões de Anos',
-                    lblResultYears: 'Resultado em milhões de anos no passado:',
-                    lblResultDate: 'Data correspondente:',
-                    minDateError: 'A data deve ser a partir de 10 de maio de 2010',
-                    theoryTitle: 'Visão e Teoria do Pesquisador',
-                    theoryText: 'O pesquisador Mohamed BOUHAMIDA defende que a viagem da Terra a estágios do seu passado é a causa principal da mudança climática global. Hoje testemunhamos um clima semelhante ao de milhões de anos atrás. Ele acrescenta que esse ciclo temporal fortalecerá o sistema imunológico humano para combater doenças incuráveis como o câncer e melhorará a condição de pessoas com necessidades especiais.',
-                    visitorLabel: 'Visitas ao relógio:',
-                    footer: 'RELÓGIO DE PESQUISA MOHAMED BOUHAMIDA • AIN SEFRA, ARGÉLIA',
-                    locale: 'pt-PT'
-                },
-                fa: {
-                    dir: 'rtl',
-                    topBanner: 'جهان در سفر بازگشت به گذشته است؛ هر روزی که از ۱۰ مه ۲۰۱۰ به بعد می‌گذرد، زمین را هزار سال به گذشته بازمی‌گرداند. سفر را لحظه به لحظه دنبال کنید و هر تاریخی را به سال‌های گذشته تبدیل نمایید.',
-                    topSubBanner: 'ما امروز در آب‌وهوایی شبیه به ۶ میلیون سال پیش زمین زندگی می‌کنیم؛ در روزهای آینده همراه با من منتظر بهبود سیستم ایمنی بدن انسان (تحریک، فعال‌سازی و تقویت آن) در نتیجه این سفر به گذشته (چرخش زمان) باشید.',
-                    topDesignDate: 'این ساعت در تاریخ ۱۲ نوامبر ۲۰۲۶ طراحی شده است.',
-                    title: 'پژوهشگر نظریه اعداد و رویدادهای آخرالزمان',
-                    name: 'محمد بوحمیده',
-                    birthYear: 'متولد ۱۹۶۹',
-                    location: 'عین الصفراء • استان النعامه • الجزایر',
-                    dialRoleTop: 'پژوهشگر در نظریه‌های اعداد',
-                    dialRoleBottom: 'علاقه‌مند به علوم و رویدادهای آخرالزمان',
-                    formatBtn: 'فرمت ۱۲ / ۲۴ ساعته',
-                    hideHijri: 'مخفی کردن هجری',
-                    showHijri: 'نمایش هجری',
-                    pm: 'عصر (PM)',
-                    am: 'صبح (AM)',
-                    hours24: 'زمان ۲۴ ساعته',
-                    pastTravel: 'میلیون سال در گذشته',
-                    yearsInPastUnit: 'سال در گذشته',
-                    converterTitle: 'مبدل تعاملی زمان گذشته',
-                    lblDateToYears: 'تبدیل تاریخ به میلیون سال (از ۱۰ مه ۲۰۱۰ به بعد):',
-                    lblYearsToDate: 'تبدیل میلیون سال به تاریخ (۰.۰۰۱ = ۱ روز):',
-                    unitMillion: 'میلیون سال',
-                    lblResultYears: 'نتیجه به میلیون سال در گذشته:',
-                    lblResultDate: 'تاریخ مربوطه:',
-                    minDateError: 'تاریخ باید ۱۰ مه ۲۰۱۰ یا بعد از آن باشد',
-                    theoryTitle: 'دیدگاه و نظریه پژوهشگر',
-                    theoryText: 'پژوهشگر محمد بوحمیده معتقد است که سفر زمین به ایستگاه‌هایی از گذشته خود، علت اصلی تغییرات اقلیمی جهانی است (بدون انکار نقش جزئی فعالیت‌های انسانی). ما امروزه شاهد آب‌وهوایی شبیه به میلیون‌ها سال پیش هستیم. او می‌افزاید که این چرخش زمان، سیستم ایمنی بدن انسان را تقویت کرده تا بر بیماری‌های صعب‌العلاج مانند سرطان غلبه کند و وضعیت افراد دارای معلولیت نیز بهبود یابد.',
-                    visitorLabel: 'تعداد بازدیدهای ساعت:',
-                    footer: 'ساعت پژوهشی محمد بوحمیده • عین الصفراء، الجزایر',
-                    locale: 'fa-IR'
-                }
-            };
-
-            // Generate Clock Markers/Numbers
-            let isRomanMarkers = true;
-            function generateDial() {
-                const dial = document.getElementById('dial-markers');
-                if (!dial) return;
-                dial.innerHTML = '';
-                const romanSymbols = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
-                const arabicSymbols = ['12', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'];
-                const symbols = isRomanMarkers ? romanSymbols : arabicSymbols;
-                
-                const radius = 41;
-                for (let i = 0; i < 12; i++) {
-                    const angle = (i * 30 - 90) * (Math.PI / 180);
-                    const x = 50 + radius * Math.cos(angle);
-                    const y = 50 + radius * Math.sin(angle);
-
-                    const marker = document.createElement('div');
-                    marker.className = 'dial-marker-num absolute transform -translate-x-1/2 -translate-y-1/2 text-gold-400 font-bold font-orbitron text-xs sm:text-sm md:text-base select-none transition-opacity duration-300';
-                    marker.style.left = `${x}%`;
-                    marker.style.top = `${y}%`;
-                    marker.innerText = symbols[i];
-                    dial.appendChild(marker);
-                }
-            }
-
-            // Update Dial Markers every 6 seconds between Roman and Standard Numbers
-            function updateDialMarkersCycle(now) {
-                const shouldBeRoman = Math.floor((now.getTime() / 6000) % 2) === 0;
-                if (shouldBeRoman !== isRomanMarkers) {
-                    isRomanMarkers = shouldBeRoman;
-                    const romanSymbols = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
-                    const arabicSymbols = ['12', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'];
-                    const symbols = isRomanMarkers ? romanSymbols : arabicSymbols;
-                    const markers = document.querySelectorAll('.dial-marker-num');
-                    markers.forEach((marker, i) => {
-                        marker.style.opacity = '0';
-                        setTimeout(() => {
-                            marker.innerText = symbols[i];
-                            marker.style.opacity = '1';
-                        }, 150);
-                    });
-                }
-            }
-
-            // Calculate Past Travel Millions of Years (07 Nov 2026 = 6.025 M Years)
-            function calculatePastTravel(now) {
-                const refDate = new Date(2026, 10, 7);
-                const currentDateOnly = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-                const refDateOnly = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
-                
-                const diffTime = currentDateOnly - refDateOnly;
-                const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-                
-                const val = 6.025 + (diffDays * 0.001);
-                const langConfig = i18n[currentLang] || i18n.ar;
-                return `${val.toFixed(3)} ${langConfig.pastTravel}`;
-            }
-
-            // Calculate High-Precision Live Past Travel in Years (2 decimal places, updates every ~8.64 seconds)
-            function calculatePrecisePastTravel(now) {
-                const refTimestamp = new Date(2026, 10, 7, 0, 0, 0, 0).getTime();
-                const elapsedMs = now.getTime() - refTimestamp;
-                const elapsedDaysExact = elapsedMs / (1000 * 60 * 60 * 24);
-                const valInYears = 6025000 + (elapsedDaysExact * 1000);
-                return valInYears.toFixed(2);
-            }
-
-            // Update UI based on selected language
-            function applyLanguage(lang) {
-                currentLang = lang;
-                const config = i18n[lang] || i18n.ar;
-
-                document.documentElement.dir = config.dir;
-                
-                // Update Top Banner
-                const bannerEl = document.getElementById('top-cosmic-banner');
-                if (bannerEl) {
-                    bannerEl.innerHTML = `<i class="fa-solid fa-clock-rotate-left text-gold-400 ${config.dir === 'rtl' ? 'ml-1.5' : 'mr-1.5'}"></i> ${config.topBanner}`;
-                }
-
-                setElementText('top-cosmic-subbanner', config.topSubBanner);
-
-                const designDateEl = document.getElementById('top-cosmic-date');
-                if (designDateEl) {
-                    designDateEl.innerHTML = `<i class="fa-regular fa-clock ${config.dir === 'rtl' ? 'ml-1' : 'mr-1'}"></i> ${config.topDesignDate}`;
-                }
-
-                // Update Static Texts
-                const titleEl = document.getElementById('researcher-title');
-                if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-square-root-variable ${config.dir === 'rtl' ? 'ml-1' : 'mr-1'}"></i> ${config.title}`;
-                
-                setElementText('researcher-name', config.name);
-                setElementText('researcher-birth', config.birthYear);
-                
-                const locEl = document.getElementById('location-text');
-                if (locEl) locEl.innerText = config.location;
-
-                setElementText('toggle-format', config.formatBtn);
-                setElementText('toggle-hijri', isHijriVisible ? config.hideHijri : config.showHijri);
-                setElementText('converter-title', config.converterTitle);
-                setElementText('lbl-date-to-years', config.lblDateToYears);
-                setElementText('lbl-years-to-date', config.lblYearsToDate);
-                setElementText('unit-million', config.unitMillion);
-                setElementText('lbl-result-years', config.lblResultYears);
-                setElementText('lbl-result-date', config.lblResultDate);
-                setElementText('theory-title', config.theoryTitle);
-                setElementText('theory-paragraph', config.theoryText);
-                setElementText('visitor-label', config.visitorLabel);
-                setElementText('footer-text', config.footer);
-                setElementText('live-precise-label', config.yearsInPastUnit);
-
-                // Refresh converter calculation text with language context
-                calculateDateToYears();
-                calculateYearsToDate();
-
-                updateClock();
-            }
-
-            // Converter Calculation Logic
-            const REF_DATE = new Date(2026, 10, 7); // 07 Nov 2026
-            const MIN_DATE = new Date(2010, 4, 10);  // 10 May 2010
-            const REF_YEARS = 6.025;
-
-            function calculateDateToYears() {
-                const dateInput = document.getElementById('input-greg-date');
-                const resultVal = document.getElementById('result-years-val');
-                if (!dateInput || !resultVal) return;
-
-                const config = i18n[currentLang] || i18n.ar;
-                if (!dateInput.value) return;
-
-                const selectedDate = new Date(dateInput.value + 'T00:00:00');
-                
-                if (selectedDate < MIN_DATE) {
-                    resultVal.innerText = config.minDateError;
-                    resultVal.classList.remove('text-gold-400');
-                    resultVal.classList.add('text-red-400');
-                    return;
-                }
-
-                resultVal.classList.remove('text-red-400');
-                resultVal.classList.add('text-gold-400');
-
-                const diffTime = selectedDate - REF_DATE;
-                const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-                const yearsInPast = REF_YEARS + (diffDays * 0.001);
-
-                resultVal.innerText = `${yearsInPast.toFixed(3)} ${config.pastTravel}`;
-            }
-
-            function calculateYearsToDate() {
-                const yearsInput = document.getElementById('input-years-num');
-                const resultVal = document.getElementById('result-date-val');
-                if (!yearsInput || !resultVal) return;
-
-                const config = i18n[currentLang] || i18n.ar;
-                const val = parseFloat(yearsInput.value);
-
-                if (isNaN(val)) {
-                    resultVal.innerText = '--';
-                    return;
-                }
-
-                const diffDays = Math.round((val - REF_YEARS) / 0.001);
-                const targetDate = new Date(REF_DATE);
-                targetDate.setDate(targetDate.getDate() + diffDays);
-
-                if (targetDate < MIN_DATE) {
-                    resultVal.innerText = config.minDateError;
-                    resultVal.classList.remove('text-cyanNeon');
-                    resultVal.classList.add('text-red-400');
-                    return;
-                }
-
-                resultVal.classList.remove('text-red-400');
-                resultVal.classList.add('text-cyanNeon');
-
-                try {
-                    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-                    resultVal.innerText = targetDate.toLocaleDateString(config.locale, options);
-                } catch (e) {
-                    resultVal.innerText = targetDate.toISOString().split('T')[0];
-                }
-            }
-
-            // Core Clock Engine Update Loop
-            function updateClock() {
-                const now = new Date();
-                const config = i18n[currentLang] || i18n.ar;
-
-                // 1. Analog Hands Rotation Calculation
-                const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
-                const minutes = now.getMinutes() + seconds / 60;
-                const hours = (now.getHours() % 12) + minutes / 60;
-
-                const secondDeg = seconds * 6;
-                const minuteDeg = minutes * 6;
-                const hourDeg = hours * 30;
-
-                const secondHand = document.getElementById('second-hand');
-                const minuteHand = document.getElementById('minute-hand');
-                const hourHand = document.getElementById('hour-hand');
-
-                if (secondHand) secondHand.style.transform = `translateX(-50%) rotate(${secondDeg}deg)`;
-                if (minuteHand) minuteHand.style.transform = `translateX(-50%) rotate(${minuteDeg}deg)`;
-                if (hourHand) hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
-
-                // 2. Digital Clock Display Calculation
-                let h = now.getHours();
-                const m = String(now.getMinutes()).padStart(2, '0');
-                const s = String(now.getSeconds()).padStart(2, '0');
-                let ampm = '';
-
-                if (!is24HourFormat) {
-                    ampm = h >= 12 ? config.pm : config.am;
-                    h = h % 12 || 12;
-                } else {
-                    ampm = config.hours24;
-                }
-
-                const displayHours = String(h).padStart(2, '0');
-                setElementText('digital-clock', `${displayHours}:${m}:${s}`);
-                setElementText('digital-ampm', ampm);
-
-                // 3. Gregorian Date Display
-                try {
-                    const gregOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-                    setElementText('gregorian-date', now.toLocaleDateString(config.locale, gregOptions));
-                } catch (e) {
-                    setElementText('gregorian-date', now.toDateString());
-                }
-
-                // 4. Hijri Date Display (Calibrated: Nov 12, 2026 = 2 Jumada al-Akhirah 1448)
-                try {
-                    const calibratedNow = new Date(now);
-                    const hijriLocale = `${config.locale}-u-ca-islamic-umalqura`;
-                    const hijriOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-                    
-                    // Check if standard umalqura matches Nov 12, 2026 -> 2 Jumada II 1448
-                    const testNov12 = new Date(2026, 10, 12);
-                    const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric' }).formatToParts(testNov12);
-                    const dayPart = parts.find(p => p.type === 'day');
-                    const offsetDays = dayPart ? (2 - parseInt(dayPart.value, 10)) : 0;
-                    
-                    calibratedNow.setDate(calibratedNow.getDate() + offsetDays);
-                    setElementText('hijri-date', calibratedNow.toLocaleDateString(hijriLocale, hijriOptions));
-                } catch (e) {
-                    setElementText('hijri-date', '2 جمادى الآخرة 1448 هـ');
-                }
-
-                // 5. Past Travel Calendar Display (Millions of Years)
-                setElementText('past-travel-date', calculatePastTravel(now));
-
-                // 6. Live High-Precision Years Display above Analog Clock
-                setElementText('live-precise-years', calculatePrecisePastTravel(now));
-
-                // 7. Synchronized 3-second cycle inside Analog Dial
-                const cyclePhase = Math.floor((now.getTime() / 3000) % 4);
-                const topGroup = document.getElementById('dial-top-group');
-                const dialName = document.getElementById('dial-name');
-                const dialBirth = document.getElementById('dial-birth');
-                const dialLocation = document.getElementById('dial-location');
-
-                if (topGroup && dialName && dialBirth && dialLocation) {
-                    if (cyclePhase === 0) {
-                        dialName.innerText = config.name;
-                        dialBirth.innerText = config.birthYear;
-                        dialBirth.style.display = 'block';
-                        dialLocation.innerText = config.location;
-                        topGroup.style.opacity = '1';
-                        dialLocation.style.opacity = '1';
-                    } else if (cyclePhase === 1 || cyclePhase === 3) {
-                        topGroup.style.opacity = '0';
-                        dialLocation.style.opacity = '0';
-                    } else if (cyclePhase === 2) {
-                        dialName.innerText = config.dialRoleTop;
-                        dialBirth.style.display = 'none';
-                        dialLocation.innerText = config.dialRoleBottom;
-                        topGroup.style.opacity = '1';
-                        dialLocation.style.opacity = '1';
-                    }
-                }
-
-                // 8. Alternate Dial Numbers every 6 seconds between Roman and Standard Numbers
-                updateDialMarkersCycle(now);
-            }
-
-            // Initialize Live Visitor Counter (Works both inside Preview and when hosted externally on the Internet)
-            async function initVisitorCounter() {
-                const countEl = document.getElementById('visitor-count');
-                if (!countEl) return;
-
-                try {
-                    if (typeof __firebase_config !== 'undefined') {
-                        const firebaseConfig = JSON.parse(__firebase_config);
-                        const app = initializeApp(firebaseConfig);
-                        const auth = getAuth(app);
-                        const db = getFirestore(app);
-                        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-                        // Authenticate first before any Firestore operations
-                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                            await signInWithCustomToken(auth, __initial_auth_token);
-                        } else {
-                            await signInAnonymously(auth);
-                        }
-
-                        if (!auth.currentUser) return;
-
-                        const counterRef = doc(db, 'artifacts', appId, 'public', 'data', 'analytics', 'clock_visits');
-                        
-                        // Listen in real-time to total visits
-                        onSnapshot(counterRef, (snap) => {
-                            if (snap.exists()) {
-                                const total = snap.data().count || 1;
-                                countEl.innerText = total.toLocaleString('en-US');
-                            }
-                        }, (err) => {
-                            console.error("Counter snapshot error:", err);
-                        });
-
-                        // Increment visit count once per page load
-                        const docSnap = await getDoc(counterRef);
-                        if (docSnap.exists()) {
-                            await updateDoc(counterRef, { count: increment(1) });
-                        } else {
-                            await setDoc(counterRef, { count: 1 });
-                        }
-                    } else {
-                        // Public Global Cloud Counter for External Web Hosting
-                        const namespace = 'mohamed-bouhamida-research-clock-2026';
-                        const key = 'visits';
-                        const hitUrl = `https://abacus.jasoncameron.dev/hit/${namespace}/${key}`;
-                        const getUrl = `https://abacus.jasoncameron.dev/get/${namespace}/${key}`;
-
-                        const response = await fetch(hitUrl);
-                        if (response.ok) {
-                            const data = await response.json();
-                            if (typeof data.value === 'number') {
-                                countEl.innerText = data.value.toLocaleString('en-US');
-                            }
-                        } else {
-                            countEl.innerText = '1';
-                        }
-
-                        // Refresh counter automatically every 15 seconds for live updates
-                        setInterval(async () => {
-                            try {
-                                const res = await fetch(getUrl);
-                                if (res.ok) {
-                                    const liveData = await res.json();
-                                    if (typeof liveData.value === 'number') {
-                                        countEl.innerText = liveData.value.toLocaleString('en-US');
-                                    }
-                                }
-                            } catch (e) {
-                                // Ignore transient network polling errors
-                            }
-                        }, 15000);
-                    }
-                } catch (error) {
-                    console.error("Visitor counter initialization error:", error);
-                    countEl.innerText = '1';
-                }
-            }
-
-            // Initialize Application
-            function initClockApp() {
-                generateDial();
-                applyLanguage('ar');
-                initVisitorCounter();
-                setInterval(updateClock, 50);
-
-                const toggleBtn = document.getElementById('toggle-format');
-                if (toggleBtn) {
-                    toggleBtn.onclick = function() {
-                        is24HourFormat = !is24HourFormat;
-                        updateClock();
-                    };
-                }
-
-                const toggleHijriBtn = document.getElementById('toggle-hijri');
-                if (toggleHijriBtn) {
-                    toggleHijriBtn.onclick = function() {
-                        isHijriVisible = !isHijriVisible;
-                        const hijriContainer = document.getElementById('hijri-container');
-                        if (hijriContainer) {
-                            hijriContainer.style.display = isHijriVisible ? 'flex' : 'none';
-                        }
-                        const config = i18n[currentLang] || i18n.ar;
-                        toggleHijriBtn.innerText = isHijriVisible ? config.hideHijri : config.showHijri;
-                    };
-                }
-
-                const langSelect = document.getElementById('language-select');
-                if (langSelect) {
-                    langSelect.onchange = function(e) {
-                        applyLanguage(e.target.value);
-                    };
-                }
-
-                // Converter Event Listeners
-                const inputDate = document.getElementById('input-greg-date');
-                if (inputDate) inputDate.addEventListener('input', calculateDateToYears);
-
-                const inputYears = document.getElementById('input-years-num');
-                if (inputYears) inputYears.addEventListener('input', calculateYearsToDate);
-            }
-
-            // Safe Execution Handling
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initClockApp);
-            } else {
-                initClockApp();
-            }
-        </script>
-    </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظرية استدارة الزمان 10 ماي 2010</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef0f7; --surface:#ffffff; --text:#171c3a; --muted:#4f5476;
+  --gold:#8a6420; --gold-soft:#b78d3f; --line:rgba(23,28,58,.16); --ink:#171c3a;
+  --glow:rgba(183,141,63,.18);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0f24; --surface:#141a38; --text:#ece6d6; --muted:#a6a8c2;
+    --gold:#d9b66d; --gold-soft:#c19a4e; --line:rgba(236,230,214,.18); --ink:#0b0f24;
+    --glow:rgba(217,182,109,.16); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f24; --surface:#141a38; --text:#ece6d6; --muted:#a6a8c2;
+  --gold:#d9b66d; --gold-soft:#c19a4e; --line:rgba(236,230,214,.18); --ink:#0b0f24;
+  --glow:rgba(217,182,109,.16); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem)}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Cairo","Segoe UI",Tahoma,sans-serif;font-size:1.05rem;line-height:2;
+  background-image:radial-gradient(ellipse 70% 40% at 50% 0%,var(--glow),transparent 70%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.4rem}
+h1,h2,.serif{font-family:"Amiri","Traditional Arabic",serif}
+
+/* hero */
+.hero{text-align:center;padding:4.5rem 0 3rem}
+.dial{width:min(15rem,62vw);height:auto;margin:0 auto 1.5rem;display:block}
+.dial .ring{fill:none;stroke:var(--gold);stroke-width:1.5}
+.dial .tick{stroke:var(--gold-soft);stroke-width:1.5;opacity:.7}
+.dial .hand{stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+.dial .sec{stroke:var(--text);stroke-width:1.4;stroke-linecap:round}
+.dial .num{fill:var(--text);font-family:"Cairo",sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.clockrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.5rem 2.5rem;margin-bottom:1.5rem}
+.clockbox{text-align:center}
+.clockbox .dial{margin-bottom:.8rem}
+.clockbox .digital{margin:0}
+.datebox{text-align:center;min-width:9rem}
+.datebox .wd{font-family:"Amiri",serif;font-size:1.9rem;color:var(--gold);line-height:1.4;display:block}
+.datebox .dm{font-family:"Amiri",serif;font-size:1.4rem;line-height:1.7;display:block}
+.datebox .trav{display:block;color:var(--muted);font-size:.95rem;line-height:1.8;margin:.6rem auto 0;max-width:12rem}
+.counterbox{text-align:center;min-width:11rem}
+.counterbox .cv{display:block;direction:ltr;font-family:"Cairo",sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(1.5rem,5.5vw,2rem);font-weight:600;color:var(--gold);line-height:1.6}
+.counterbox .cl,.counterbox .cu{display:block;color:var(--muted);font-size:.95rem;line-height:1.7}
+.digital{direction:ltr;font-family:"Cairo",sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,7vw,2.6rem);font-weight:600;letter-spacing:.06em;color:var(--gold);line-height:1.3;margin:0 0 1.4rem}
+h1{font-size:clamp(2.3rem,8vw,3.8rem);line-height:1.35;margin:0;font-weight:700}
+.date{font-family:"Amiri",serif;color:var(--gold);font-size:1.5rem;margin:.4rem 0 0}
+.by{margin:1.2rem 0 0;color:var(--muted)}
+.by b{color:var(--text);font-weight:600}
+
+section{padding:2.6rem 0;border-top:1px solid var(--line)}
+h2{font-size:1.9rem;margin:0 0 1rem;line-height:1.5;color:var(--gold)}
+p{margin:0 0 1.1rem}
+
+/* formula */
+.formula{
+  margin:1.6rem 0;padding:1.5rem 1.2rem;text-align:center;
+  border:1px solid var(--gold-soft);border-radius:.4rem 1.6rem .4rem 1.6rem;
+  background:var(--surface);font-family:"Amiri",serif;font-size:1.35rem;line-height:1.9;
+}
+.formula .eq{display:block;color:var(--gold);margin-top:.3rem}
+
+/* calculator */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.4rem}
+.calc label{display:block;font-weight:600;margin-bottom:.4rem}
+.calc input{
+  width:100%;font:inherit;padding:.6rem .9rem;border-radius:.6rem;
+  border:1px solid var(--line);background:var(--bg);color:var(--text);
+}
+.calc input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.out{margin-top:1.2rem;text-align:center}
+.out .big{font-family:"Amiri",serif;font-size:clamp(2rem,9vw,3.2rem);color:var(--gold);line-height:1.3;display:block}
+.out small{color:var(--muted);display:block;line-height:1.8}
+
+/* quotes */
+blockquote{
+  margin:1.6rem 0;padding:.2rem 0;padding-inline-start:1.2rem;border-inline-start:3px solid var(--gold);
+  font-family:"Amiri",serif;font-size:1.3rem;line-height:2;
+}
+.example{background:var(--surface);border-radius:.8rem;padding:1.2rem 1.4rem;margin:1.4rem 0;border:1px solid var(--line)}
+.example p{margin:0 0 .3rem}
+.example .res{color:var(--gold);font-family:"Amiri",serif;font-size:1.35rem}
+
+/* author */
+.author{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.6rem;text-align:center}
+.author h2{margin-bottom:.2rem}
+.author .en{color:var(--muted);margin:0 0 1rem;direction:ltr}
+.author p{margin:0 0 .6rem}
+.links{list-style:none;margin:0;padding:0}
+.links li{border-bottom:1px solid var(--line)}
+.links li:last-child{border-bottom:0}
+.links a{display:block;padding:.8rem .3rem;color:var(--text);text-decoration:none}
+.links a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:.3rem}
+.links .t{display:block;font-weight:600;transition:color .2s}
+.links a:hover .t,.links a:focus-visible .t{color:var(--gold)}
+.links .u{display:block;direction:ltr;text-align:right;color:var(--muted);font-size:.85rem;line-height:1.7;overflow-wrap:anywhere}
+.bar{display:flex;padding-top:1rem}
+.bar select{font:inherit;font-size:.9rem;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:.5rem;padding:.3rem .6rem}
+.bar select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[dir="ltr"] .links .u{text-align:left}
+footer{text-align:center;padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:safe center;gap:.4rem;overflow-x:auto;padding:.6rem 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:.35rem .95rem;border-radius:2rem;border:1px solid transparent;color:var(--text);text-decoration:none;font-size:.95rem;line-height:1.7}
+.nav a:hover,.nav a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.visits{max-width:46rem;margin:0 auto;padding:0 1.4rem 3rem;text-align:center}
+.visits[hidden]{display:none}
+.visits .pill{display:inline-flex;flex-direction:column;gap:.1rem;padding:.8rem 1.6rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface)}
+.visits .n{direction:ltr;font-family:"Cairo",sans-serif;font-variant-numeric:tabular-nums;font-size:1.8rem;font-weight:600;color:var(--gold);line-height:1.5}
+.visits .l{color:var(--muted);font-size:.95rem}
+.page{display:none}
+.page.active{display:block;animation:pgin .25s ease}
+@keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.active{animation:none}}
+.page>section:first-child{border-top:0}
+section.page{padding-top:2.6rem}
+.nav a.on{border-color:var(--gold);color:var(--gold);font-weight:600}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1.4rem 0 .4rem;border-top:1px solid var(--line)}
+.pager .pn{flex:1;text-align:center;color:var(--muted);font-size:.98rem;line-height:1.6;font-variant-numeric:tabular-nums}
+.pager a{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.9rem;height:2.9rem;border:1px solid var(--gold-soft);border-radius:50%;background:var(--surface);color:var(--gold);text-decoration:none;transition:background .2s,color .2s}
+.pager a:hover,.pager a:focus-visible{background:var(--gold);color:var(--bg);outline:none}
+.pager a:focus-visible{box-shadow:0 0 0 3px var(--glow),0 0 0 2px var(--gold)}
+.pager a[aria-disabled="true"]{opacity:.3;pointer-events:none}
+.pager svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pager .pv svg{transform:scaleX(-1)}
+[dir="rtl"] .pager .pv svg{transform:none}
+[dir="rtl"] .pager .nx svg{transform:scaleX(-1)}
+.datebox .hj{display:block;font-family:"Amiri",serif;font-size:1.25rem;line-height:1.7;color:var(--muted)}
+.datebox .hj[hidden]{display:none}
+.hjbtn{display:inline-block;margin:.7rem auto 0;padding:.35rem .95rem;border:1px solid var(--gold-soft);border-radius:2rem;background:transparent;color:var(--gold);font:inherit;font-size:.85rem;cursor:pointer;transition:background .2s,color .2s}
+.hjbtn:hover,.hjbtn:focus-visible{background:var(--gold);color:var(--bg);outline:none}
+.hjbtn:focus-visible{box-shadow:0 0 0 3px var(--glow)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<div class="bar"><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="it">Italiano</option><option value="sv">Svenska</option><option value="tr">Türkçe</option><option value="pt">Português</option><option value="fa">فارسی</option><option value="ur">اردو</option></select></div>
+<nav class="nav" aria-label="Sections"><a href="#home" id="nvh">الرئيسية</a><a href="#short" data-i="nv1">الملخص</a><a href="#calc" data-i="nv2">محول الزمن</a><a href="#long" data-i="nv3">النظرية</a><a href="#effects" data-i="nv4">النتائج</a><a href="#links" data-i="nv5">روابط الباحث</a><a href="#author" data-i="nv6">الباحث</a></nav>
+<div class="page" id="home">
+<header class="hero">
+  <div class="clockrow">
+  <div class="datebox"><span class="wd" id="dwd"></span><span class="dm" id="ddm"></span><span class="hj" id="dhj" lang="ar"></span><span class="trav" id="dtr"></span><button type="button" class="hjbtn" id="hjbtn" aria-pressed="true"></button></div>
+  <div class="clockbox">
+  <svg class="dial" viewBox="0 0 200 200" role="img" aria-label="ساعة تناظرية تعرض الوقت الحالي">
+    <circle class="ring" cx="100" cy="100" r="92"/>
+    <circle class="ring" cx="100" cy="100" r="84" opacity=".4"/>
+    <g id="ticks"></g>
+    <g id="nums"></g>
+    <line class="hand" id="hh" x1="100" y1="100" x2="100" y2="68" stroke-width="4.5"/>
+    <line class="hand" id="hm" x1="100" y1="100" x2="100" y2="50"/>
+    <line class="sec" id="hs" x1="100" y1="112" x2="100" y2="30"/>
+    <circle cx="100" cy="100" r="4" fill="var(--gold)"/>
+  </svg>
+  <div class="digital" id="dig" role="timer" aria-label="الوقت الحالي">00:00:00</div>
+  </div>
+  <div class="counterbox"><span class="cl" data-i="cl">العداد اللحظي بملايين السنين</span><span class="cv" id="cnt">0.00000000</span><span class="cu" data-i="um">مليون سنة في الماضي</span></div>
+  </div>
+  <h1 data-i="title">نظرية استدارة الزمان</h1>
+  <p class="date" id="d0">10 ماي 2010</p>
+  <p class="by"><span data-i="by">للباحث</span> <b id="nm">محمد بوحميدة</b></p>
+</header>
+</div>
+
+<section class="page" id="short">
+  <h2 data-i="sh">النسخة المختصرة</h2>
+  <p data-i="sp">بناءً على نظرية استدارة الزمان 10 ماي 2010 للباحث محمد بوحميدة، بدأ الكون منذ 10 ماي 2010 يعود إلى الماضي بمعدل 1000 سنة عن كل يوم ميلادي. فنحن اليوم لسنا في المستقبل، بل في نقطة عميقة داخل الماضي.</p>
+  <div class="formula">
+    <span data-i="f1">عدد الأيام من 10 ماي 2010 إلى التاريخ المطلوب × 1000</span>
+    <span class="eq" data-i="f2">= عدد السنوات في الماضي</span>
+  </div>
+</section>
+
+<div class="page" id="calc">
+<section id="calc1">
+  <h2 data-i="hc">احسب موقعك في الماضي</h2>
+  <div class="calc">
+    <label for="d" data-i="ld">اختر التاريخ</label>
+    <input type="date" id="d" min="2010-05-10" autocomplete="off">
+    <div class="out" aria-live="polite">
+      <small id="days"></small>
+      <span class="big" id="years"></span>
+      <small id="note"></small>
+    </div>
+  </div>
+</section>
+
+<section id="convert">
+  <h2 data-i="hv">حوّل ملايين السنين إلى تاريخ ميلادي</h2>
+  <div class="calc">
+    <label for="m" data-i="lm">عدد ملايين السنين في الماضي (حتى 3 أرقام بعد الفاصلة، مثل 6.048)</label>
+    <input type="text" id="m" inputmode="decimal" dir="ltr" autocomplete="off" maxlength="9" value="6.046" placeholder="6.048" style="text-align:left">
+    <div class="out" aria-live="polite">
+      <small id="cdays"></small>
+      <span class="big" id="cdate"></span>
+      <small id="cnote"></small>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="page" id="long">
+  <h2 data-i="lh">النسخة المطوّلة</h2>
+  <p data-i="l1">إن الزمن كما نعرفه لم يعد يسير في اتجاه واحد.</p>
+  <p data-i="l2">بناءً على نظرية استدارة الزمان 10 ماي 2010 للباحث محمد بوحميدة، فإن الكون قد دخل منذ يوم 10 ماي 2010 في مرحلة جديدة، مرحلة الاستدارة والعودة إلى الماضي، بعد أن كان يسير إلى الأمام.</p>
+  <blockquote data-i="lq">كل يوم ميلادي يمر، يقابله 1000 سنة من العودة إلى الماضي.</blockquote>
+  <p data-i="l3">وتقوم النظرية على فرضية مركزية بسيطة في صياغتها، عميقة في نتائجها. وهذا يعني أن الفارق الزمني بين الحاضر والماضي لا يُقاس بالأيام فقط، بل يُقاس بآلاف السنين التي نعود بها كل يوم.</p>
+
+  <div class="example">
+    <p><b data-i="ex">مثال ليوم 28 نوفمبر 2026</b></p>
+    <p data-i="e1">الفارق = 6,046 أيام</p>
+    <p class="res" data-i="e2">6,046 × 1000 = 6,046,000 سنة في الماضي</p>
+    <p data-i="e3">وهذا معناه: في يوم 28 نوفمبر 2026 نحن موجودون عند النقطة 6.046 مليون سنة في الماضي.</p>
+  </div>
+
+  <p data-i="l4">إن تقويم محمد بوحميدة هو محاولة لفهم هذا المسار الجديد للزمان، وربط التاريخ الميلادي الذي نعيشه اليوم، بالتاريخ الحقيقي الذي وصلنا إليه في الماضي السحيق.</p>
+  <p data-i="l5">إنه ليس مجرد حاسبة للأيام والسنين، بل دعوة للتأمل في حقيقة الزمن، واتجاهه، ومكاننا فيه.</p>
+</section>
+
+<section class="page" id="effects">
+  <h2 data-i="eh">من نتائج استدارة الزمان مناخيًا وصحيًا</h2>
+  <p data-i="x1">يشبه الباحث الكون بالقطار العملاق الذي أنهى رحلة ذهابه يوم 10 ماي 2010 وشرع فورًا في رحلة عودة ورجوع (سفر إلى محطات الماضي)، لكن سرعة رحلة العودة تفوق رحلة الذهاب بـ 360 ألف مرة.</p>
+  <blockquote data-i="xq">إن كان الصعود إلى قمة جبل يستغرق أيامًا، فالسقوط لا يحتاج إلا إلى بعض الثواني من الزمن.</blockquote>
+  <p data-i="x2">ويضيف الباحث: إن المناخ الذي نعيشه اليوم شبيه بالمناخ الذي كانت عليه الأرض قبل 6 ملايين سنة، وسببه الرئيسي هذا السفر إلى الماضي، دون أن ينكر أن للأنشطة البشرية دورًا في تغير المناخ، لكن ليس بالقدر الكبير والرئيسي.</p>
+  <p data-i="x3">ويضيف أيضًا: في المستقبل القريب سيحفّز هذا السفر إلى الماضي جهاز مناعة جسم الإنسان ويقوّيه وينشّطه ليتغلب على أمراض مستعصية كالسرطان، كما ستؤدي هذه الرحلة إلى تحسن حالة ذوي الاحتياجات الخاصة.</p>
+</section>
+
+<section class="page" id="links">
+  <h2 data-i="kh">بعض الروابط الخاصة بالباحث</h2>
+  <ul class="links">
+    <li><a href="https://bhmd92.github.io/Time-Algeria-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer"><span class="t" data-n="1">Time Algeria — الصفحة الأولى</span><span class="u">https://bhmd92.github.io/Time-Algeria-Mohamed-BOUHAMIDA/</span></a></li>
+    <li><a href="https://bhmd92.github.io/Time-Algeria-2-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer"><span class="t" data-n="2">Time Algeria — الصفحة الثانية</span><span class="u">https://bhmd92.github.io/Time-Algeria-2-Mohamed-BOUHAMIDA/</span></a></li>
+    <li><a href="https://bhmd92.github.io/Time-Algeria-3-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer"><span class="t" data-n="3">Time Algeria — الصفحة الثالثة</span><span class="u">https://bhmd92.github.io/Time-Algeria-3-Mohamed-BOUHAMIDA/</span></a></li>
+    <li><a href="https://bhmd92.github.io/Time-Algeria-4-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer"><span class="t" data-n="4">Time Algeria — الصفحة الرابعة</span><span class="u">https://bhmd92.github.io/Time-Algeria-4-Mohamed-BOUHAMIDA/</span></a></li>
+    <li><a href="https://oeis.org/search?q=Mohamed+BOUHAMIDA" target="_blank" rel="noopener noreferrer"><span class="t" data-i="oe">OEIS — نتائج البحث عن Mohamed BOUHAMIDA</span><span class="u">https://oeis.org/search?q=Mohamed+BOUHAMIDA</span></a></li>
+    <li><a href="https://oeis.org/A045991/a045991.pdf" target="_blank" rel="noopener noreferrer"><span class="t" data-i="op">OEIS A045991 — ملف PDF</span><span class="u">https://oeis.org/A045991/a045991.pdf</span></a></li>
+    <li><a href="https://bhmd92.github.io/Pythagorian-calculator-24-cases.../" target="_blank" rel="noopener noreferrer"><span class="t" data-i="p24">حاسبة فيثاغورس — 24 حالة</span><span class="u">https://bhmd92.github.io/Pythagorian-calculator-24-cases.../</span></a></li>
+    <li><a href="https://bhmd92.github.io/Diophantine-Equations.../" target="_blank" rel="noopener noreferrer"><span class="t" data-i="dio">المعادلات الديوفانتية</span><span class="u">https://bhmd92.github.io/Diophantine-Equations.../</span></a></li>
+    <li><a href="https://www.linkedin.com/in/mohamed-bouhamida-828935123/" target="_blank" rel="noopener noreferrer"><span class="t" data-i="li">LinkedIn — الحساب المهني</span><span class="u">https://www.linkedin.com/in/mohamed-bouhamida-828935123/</span></a></li>
+    <li><a href="https://www.youtube.com/@mohamedbouhamidanumbertheo2772" target="_blank" rel="noopener noreferrer"><span class="t" data-i="yt">YouTube — قناة الباحث</span><span class="u">https://www.youtube.com/@mohamedbouhamidanumbertheo2772</span></a></li>
+  </ul>
+</section>
+
+<section class="page" id="author">
+  <div class="author">
+    <p data-i="a0">واضع النظرية</p>
+    <h2 data-i="a1">الباحث محمد بوحميدة</h2>
+    <p class="en">Mohamed Bouhamida</p>
+    <p data-i="a2">كُتبت نظرية استدارة الزمان 10 ماي 2010 في ديسمبر 2011 من طرف الباحث في النظريات على الأعداد وفي أحداث نهاية الزمان.</p>
+    <p data-i="a3">من مواليد عام 1969</p>
+    <p data-i="a4">عين الصفراء، ولاية النعامة، الجزائر</p>
+  </div>
+<div class="visits" id="vis" hidden><div class="pill"><span class="n" id="visn">0</span><span class="l" id="visl"></span></div></div>
+</section>
+
+<div class="pager" id="pager">
+  <a class="pv" id="pgprev" href="#home" aria-label="السابق" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <span class="pn" id="pgnum" aria-live="polite">الصفحة 1 من 7</span>
+  <a class="nx" id="pgnext" href="#short" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</div>
+
+<footer id="ft">نظرية استدارة الزمان 10 ماي 2010</footer>
+</main>
+
+<script>
+(function(){
+  var LANG='ar',LOC={en:'en',fr:'fr',es:'es',de:'de',zh:'zh-CN',hi:'hi-IN-u-nu-latn',ru:'ru',ja:'ja',it:'it',sv:'sv',tr:'tr',pt:'pt',fa:'fa-IR-u-ca-gregory-nu-latn',ur:'ur-PK-u-nu-latn'},T={
+ar:{ud:"عدد الأيام:",uy:"سنة",um:"مليون سنة في الماضي",er:"قيمة غير صحيحة",tv:"تقويم السفر إلى الماضي:"},
+ur:{nv1:"خلاصہ",nv2:"وقت کنورٹر",nv3:"نظریہ",nv4:"نتائج",nv5:"لنکس",nv6:"محقق",kh:"محقق سے متعلق چند لنکس",pg:"صفحہ",oe:"OEIS — Mohamed BOUHAMIDA کے تلاش کے نتائج",op:"OEIS A045991 — پی ڈی ایف فائل",p24:"فیثاغورسی کیلکولیٹر — 24 صورتیں",dio:"ڈائیوفینٹائن مساوات",li:"LinkedIn — پیشہ ورانہ پروفائل",yt:"YouTube — محقق کا چینل",a0:"نظریے کے مؤلف",a1:"محقق محمد بوحمیدہ",a2:"10 مئی 2010 کا نظریۂ گردشِ وقت دسمبر 2011 میں اعداد کے نظریات اور آخر الزمان کے واقعات کے محقق نے تحریر کیا۔",a3:"پیدائش: 1969",a4:"عین الصفراء، ولایت النعامہ، الجزائر",eh:"گردشِ وقت کے موسمی اور صحت پر اثرات",x1:"محقق کائنات کو ایک عظیم الشان ریل گاڑی سے تشبیہ دیتے ہیں جس نے 10 مئی 2010 کو اپنا جانے کا سفر مکمل کیا اور فوراً واپسی کا سفر (ماضی کے اسٹیشنوں کی طرف) شروع کر دیا، مگر واپسی کی رفتار جانے کی رفتار سے 3 لاکھ 60 ہزار گنا زیادہ ہے۔",xq:"اگر پہاڑ کی چوٹی پر چڑھنے میں دن لگتے ہیں تو گرنے میں صرف چند سیکنڈ لگتے ہیں۔",x2:"محقق مزید کہتے ہیں کہ آج کا موسم اس موسم جیسا ہے جو زمین پر 6 ملین سال پہلے تھا، اور اس کی بنیادی وجہ ماضی کی طرف یہ سفر ہے، البتہ وہ اس بات سے انکار نہیں کرتے کہ انسانی سرگرمیوں کا بھی موسمیاتی تبدیلی میں کردار ہے، مگر بڑا اور بنیادی نہیں۔",x3:"وہ یہ بھی کہتے ہیں کہ قریب مستقبل میں ماضی کی طرف یہ سفر انسانی جسم کے مدافعتی نظام کو متحرک اور مضبوط کرے گا تاکہ وہ کینسر جیسی لاعلاج بیماریوں پر قابو پا سکے، اور یہ سفر خصوصی ضروریات والے افراد کی حالت بہتر بنانے کا باعث بھی بنے گا۔",lh:"مکمل ورژن",l1:"وقت، جیسا کہ ہم اسے جانتے ہیں، اب ایک ہی سمت میں نہیں چلتا۔",l2:"محقق محمد بوحمیدہ کے 10 مئی 2010 کے نظریۂ گردشِ وقت کے مطابق کائنات 10 مئی 2010 سے ایک نئے مرحلے میں داخل ہو چکی ہے، یعنی گردش اور ماضی کی طرف واپسی کا مرحلہ، جبکہ پہلے وہ آگے کی طرف بڑھ رہی تھی۔",lq:"ہر گزرتے عیسوی دن کے بدلے ماضی کی طرف 1000 سال کی واپسی۔",l3:"یہ نظریہ ایک مرکزی مفروضے پر قائم ہے جو بیان میں سادہ اور نتائج میں گہرا ہے۔ اس کا مطلب ہے کہ حال اور ماضی کا فاصلہ صرف دنوں میں نہیں ناپا جاتا، بلکہ ان ہزاروں برسوں میں ناپا جاتا ہے جن سے ہم ہر روز پیچھے لوٹتے ہیں۔",ex:"28 نومبر 2026 کی مثال",e1:"فرق = 6,046 دن",e2:"6,046 × 1000 = 6,046,000 سال ماضی میں",e3:"اس کا مطلب ہے: 28 نومبر 2026 کو ہم ماضی میں 6.046 ملین سال کے مقام پر ہیں۔",l4:"محمد بوحمیدہ کی تقویم وقت کے اس نئے راستے کو سمجھنے کی ایک کوشش ہے، جو آج ہمارے عیسوی کیلنڈر کی تاریخ کو اس حقیقی تاریخ سے جوڑتی ہے جہاں ہم ماضی بعید میں پہنچ چکے ہیں۔",l5:"یہ محض دنوں اور سالوں کا حساب لگانے والا آلہ نہیں، بلکہ وقت کی حقیقت، اس کی سمت اور اس میں ہمارے مقام پر غور کرنے کی دعوت ہے۔",title:"نظریۂ گردشِ وقت",by:"محقق",sh:"مختصر ورژن",sp:"محقق محمد بوحمیدہ (Mohamed Bouhamida) کے 10 مئی 2010 کے نظریۂ گردشِ وقت کے مطابق کائنات 10 مئی 2010 سے ماضی کی طرف لوٹ رہی ہے، ہر عیسوی دن کے بدلے 1000 سال۔ لہٰذا آج ہم مستقبل میں نہیں بلکہ ماضی کی گہرائی میں ہیں۔",f1:"10 مئی 2010 سے مطلوبہ تاریخ تک دنوں کی تعداد × 1000",f2:"= ماضی میں سالوں کی تعداد",hc:"ماضی میں اپنا مقام معلوم کریں",ld:"تاریخ منتخب کریں",hv:"ملین سالوں کو عیسوی تاریخ میں تبدیل کریں",lm:"ماضی میں ملین سالوں کی تعداد (زیادہ سے زیادہ 3 اعشاری ہندسے، مثلاً 6.048)",ud:"دن:",uy:"سال",um:"ملین سال ماضی میں",er:"غلط قدر",tv:"ماضی کے سفر کی تقویم:",cl:"ملین سالوں میں لمحاتی کاؤنٹر"},
+en:{nv1:"Summary",nv2:"Time converter",nv3:"Theory",nv4:"Results",nv5:"Researcher’s links",nv6:"Researcher",kh:"Some links related to the researcher",pg:"Page",oe:"OEIS — search results for Mohamed BOUHAMIDA",op:"OEIS A045991 — PDF file",p24:"Pythagorean calculator — 24 cases",dio:"Diophantine equations",li:"LinkedIn — professional profile",yt:"YouTube — the researcher’s channel",a0:"Author of the theory",a1:"Researcher Mohamed Bouhamida",a2:"The Time Rotation Theory of 10 May 2010 was written in December 2011 by the researcher in number theories and in end-of-time events.",a3:"Born in 1969",a4:"Aïn Sefra, Naâma Province, Algeria",eh:"Climate and health effects of the rotation of time",x1:"The researcher likens the universe to a giant train that finished its outward journey on 10 May 2010 and immediately began a journey back (travel to stations of the past), but the speed of the return journey exceeds that of the outward one by 360,000 times.",xq:"If climbing to a mountain peak takes days, the fall takes only a few seconds.",x2:"The researcher adds: today’s climate resembles the climate Earth had 6 million years ago, mainly because of this travel into the past, without denying that human activity also plays a role in climate change, though not the major or main one.",x3:"He also adds: in the near future, this travel into the past will stimulate and strengthen the human immune system so that it overcomes incurable diseases such as cancer, and the journey will also improve the condition of people with special needs.",lh:"Full version",l1:"Time as we know it no longer runs in one direction.",l2:"According to the Time Rotation Theory of 10 May 2010 by researcher Mohamed Bouhamida, the universe entered a new phase on 10 May 2010: a phase of rotation and return to the past, after it had been moving forward.",lq:"For every calendar day that passes, 1,000 years of return to the past.",l3:"The theory rests on a central hypothesis, simple in its wording and profound in its consequences. It means the gap between present and past is measured not only in days, but in the thousands of years we travel back each day.",ex:"Example for 28 November 2026",e1:"Difference = 6,046 days",e2:"6,046 × 1000 = 6,046,000 years in the past",e3:"This means: on 28 November 2026 we are at the point 6.046 million years in the past.",l4:"Mohamed Bouhamida’s calendar is an attempt to understand this new course of time, linking the Gregorian date we live in today with the real date we have reached in the distant past.",l5:"It is not merely a calculator of days and years, but an invitation to reflect on the nature of time, its direction, and our place in it.",title:"The Theory of the Rotation of Time",by:"By researcher",sh:"Short version",sp:"According to the Time Rotation Theory of 10 May 2010 by researcher Mohamed Bouhamida, the universe has been travelling back into the past since 10 May 2010 at a rate of 1,000 years for every calendar day. So today we are not in the future, but deep inside the past.",f1:"Number of days from 10 May 2010 to the chosen date × 1000",f2:"= number of years in the past",hc:"Find your position in the past",ld:"Choose a date",hv:"Convert millions of years to a calendar date",lm:"Millions of years in the past (up to 3 decimals, e.g. 6.048)",ud:"Days:",uy:"years",um:"million years in the past",er:"Invalid input",tv:"Time-travel calendar:",cl:"Live counter in millions of years"},
+fr:{nv1:"Résumé",nv2:"Convertisseur",nv3:"Théorie",nv4:"Résultats",nv5:"Liens",nv6:"Chercheur",kh:"Quelques liens liés au chercheur",pg:"Page",oe:"OEIS — résultats de recherche pour Mohamed BOUHAMIDA",op:"OEIS A045991 — fichier PDF",p24:"Calculateur pythagoricien — 24 cas",dio:"Équations diophantiennes",li:"LinkedIn — profil professionnel",yt:"YouTube — chaîne du chercheur",a0:"Auteur de la théorie",a1:"Le chercheur Mohamed Bouhamida",a2:"La théorie de la rotation du temps du 10 mai 2010 a été rédigée en décembre 2011 par le chercheur en théories des nombres et en événements de la fin des temps.",a3:"Né en 1969",a4:"Aïn Sefra, wilaya de Naâma, Algérie",eh:"Conséquences climatiques et sanitaires de la rotation du temps",x1:"Le chercheur compare l’univers à un train géant qui a terminé son voyage aller le 10 mai 2010 et entamé aussitôt un voyage retour (vers les gares du passé), mais la vitesse du retour dépasse celle de l’aller de 360 000 fois.",xq:"Si la montée au sommet d’une montagne prend des jours, la chute ne prend que quelques secondes.",x2:"Le chercheur ajoute que le climat actuel ressemble à celui de la Terre il y a 6 millions d’années, principalement à cause de ce voyage vers le passé, sans nier que les activités humaines jouent aussi un rôle dans le changement climatique, mais pas le rôle majeur.",x3:"Il ajoute que, dans un avenir proche, ce voyage vers le passé stimulera et renforcera le système immunitaire humain afin qu’il vienne à bout de maladies incurables comme le cancer, et améliorera aussi l’état des personnes en situation de handicap.",lh:"Version complète",l1:"Le temps tel que nous le connaissons ne va plus dans une seule direction.",l2:"Selon la théorie de la rotation du temps du 10 mai 2010 du chercheur Mohamed Bouhamida, l’univers est entré le 10 mai 2010 dans une nouvelle phase : celle de la rotation et du retour vers le passé, après avoir avancé vers l’avant.",lq:"Chaque jour calendaire qui passe correspond à 1 000 ans de retour vers le passé.",l3:"La théorie repose sur une hypothèse centrale, simple dans sa formulation et profonde dans ses conséquences. Cela signifie que l’écart entre le présent et le passé ne se mesure pas seulement en jours, mais en milliers d’années que nous remontons chaque jour.",ex:"Exemple pour le 28 novembre 2026",e1:"Écart = 6 046 jours",e2:"6 046 × 1000 = 6 046 000 ans dans le passé",e3:"Cela signifie que le 28 novembre 2026, nous sommes au point 6.046 millions d’années dans le passé.",l4:"Le calendrier de Mohamed Bouhamida est une tentative de comprendre ce nouveau cours du temps, en reliant la date grégorienne que nous vivons aujourd’hui à la date réelle atteinte dans le passé lointain.",l5:"Ce n’est pas un simple calculateur de jours et d’années, mais une invitation à réfléchir à la nature du temps, à sa direction et à notre place en son sein.",title:"La théorie de la rotation du temps",by:"Par le chercheur",sh:"Version courte",sp:"Selon la théorie de la rotation du temps du 10 mai 2010 du chercheur Mohamed Bouhamida, l’univers remonte vers le passé depuis le 10 mai 2010, à raison de 1 000 ans par jour calendaire. Nous ne sommes donc pas dans le futur aujourd’hui, mais profondément dans le passé.",f1:"Nombre de jours entre le 10 mai 2010 et la date voulue × 1000",f2:"= nombre d’années dans le passé",hc:"Calculez votre position dans le passé",ld:"Choisissez une date",hv:"Convertir des millions d’années en date du calendrier",lm:"Millions d’années dans le passé (3 décimales max., ex. 6.048)",ud:"Jours :",uy:"ans",um:"million(s) d’années dans le passé",er:"Valeur invalide",tv:"Calendrier du voyage dans le passé :",cl:"Compteur en direct (millions d’années)"},
+es:{nv1:"Resumen",nv2:"Convertidor",nv3:"Teoría",nv4:"Resultados",nv5:"Enlaces",nv6:"Investigador",kh:"Algunos enlaces del investigador",pg:"Página",oe:"OEIS — resultados de búsqueda de Mohamed BOUHAMIDA",op:"OEIS A045991 — archivo PDF",p24:"Calculadora pitagórica — 24 casos",dio:"Ecuaciones diofánticas",li:"LinkedIn — perfil profesional",yt:"YouTube — canal del investigador",a0:"Autor de la teoría",a1:"El investigador Mohamed Bouhamida",a2:"La teoría de la rotación del tiempo del 10 de mayo de 2010 fue escrita en diciembre de 2011 por el investigador en teorías numéricas y en acontecimientos del fin de los tiempos.",a3:"Nacido en 1969",a4:"Aïn Sefra, provincia de Naâma, Argelia",eh:"Consecuencias climáticas y sanitarias de la rotación del tiempo",x1:"El investigador compara el universo con un tren gigante que terminó su viaje de ida el 10 de mayo de 2010 y emprendió de inmediato el viaje de vuelta (hacia estaciones del pasado), pero la velocidad del regreso supera en 360 000 veces a la de la ida.",xq:"Si subir a la cima de una montaña lleva días, la caída solo requiere unos segundos.",x2:"El investigador añade que el clima actual se parece al que tenía la Tierra hace 6 millones de años, principalmente por este viaje al pasado, sin negar que las actividades humanas también influyen en el cambio climático, aunque no de forma principal.",x3:"También añade que en un futuro próximo este viaje al pasado estimulará y fortalecerá el sistema inmunitario humano para vencer enfermedades incurables como el cáncer, y mejorará además la situación de las personas con necesidades especiales.",lh:"Versión completa",l1:"El tiempo tal como lo conocemos ya no avanza en una sola dirección.",l2:"Según la teoría de la rotación del tiempo del 10 de mayo de 2010 del investigador Mohamed Bouhamida, el universo entró el 10 de mayo de 2010 en una nueva fase: la de la rotación y el regreso al pasado, tras haber avanzado hacia adelante.",lq:"Por cada día del calendario que pasa, 1000 años de regreso al pasado.",l3:"La teoría se basa en una hipótesis central, sencilla en su formulación y profunda en sus consecuencias. Significa que la distancia entre el presente y el pasado no se mide solo en días, sino en los miles de años que retrocedemos cada día.",ex:"Ejemplo para el 28 de noviembre de 2026",e1:"Diferencia = 6046 días",e2:"6046 × 1000 = 6 046 000 años en el pasado",e3:"Esto significa que el 28 de noviembre de 2026 nos encontramos en el punto 6.046 millones de años en el pasado.",l4:"El calendario de Mohamed Bouhamida es un intento de comprender este nuevo curso del tiempo, uniendo la fecha gregoriana que vivimos hoy con la fecha real a la que hemos llegado en el pasado remoto.",l5:"No es una simple calculadora de días y años, sino una invitación a reflexionar sobre la naturaleza del tiempo, su dirección y nuestro lugar en él.",title:"La teoría de la rotación del tiempo",by:"Del investigador",sh:"Versión breve",sp:"Según la teoría de la rotación del tiempo del 10 de mayo de 2010 del investigador Mohamed Bouhamida, el universo retrocede hacia el pasado desde el 10 de mayo de 2010 a razón de 1000 años por cada día del calendario. Hoy no estamos en el futuro, sino en lo más profundo del pasado.",f1:"Número de días desde el 10 de mayo de 2010 hasta la fecha elegida × 1000",f2:"= número de años en el pasado",hc:"Calcula tu posición en el pasado",ld:"Elige una fecha",hv:"Convertir millones de años en fecha del calendario",lm:"Millones de años en el pasado (máx. 3 decimales, p. ej. 6.048)",ud:"Días:",uy:"años",um:"millones de años en el pasado",er:"Valor no válido",tv:"Calendario del viaje al pasado:",cl:"Contador en vivo (millones de años)"},
+de:{nv1:"Kurzfassung",nv2:"Umrechner",nv3:"Theorie",nv4:"Folgen",nv5:"Links",nv6:"Forscher",kh:"Einige Links zum Forscher",pg:"Seite",oe:"OEIS — Suchergebnisse zu Mohamed BOUHAMIDA",op:"OEIS A045991 — PDF-Datei",p24:"Pythagoras-Rechner — 24 Fälle",dio:"Diophantische Gleichungen",li:"LinkedIn — berufliches Profil",yt:"YouTube — Kanal des Forschers",a0:"Urheber der Theorie",a1:"Der Forscher Mohamed Bouhamida",a2:"Die Theorie der Zeitrotation vom 10. Mai 2010 wurde im Dezember 2011 vom Forscher für Zahlentheorien und Ereignisse am Ende der Zeit verfasst.",a3:"Geboren 1969",a4:"Aïn Sefra, Provinz Naâma, Algerien",eh:"Klimatische und gesundheitliche Folgen der Zeitrotation",x1:"Der Forscher vergleicht das Universum mit einem riesigen Zug, der seine Hinfahrt am 10. Mai 2010 beendet und sofort die Rückfahrt (Reise zu den Stationen der Vergangenheit) begonnen hat – doch die Rückfahrt ist 360.000-mal schneller als die Hinfahrt.",xq:"Wenn der Aufstieg zum Berggipfel Tage dauert, braucht der Fall nur wenige Sekunden.",x2:"Der Forscher fügt hinzu: Das heutige Klima gleicht dem der Erde vor 6 Millionen Jahren, hauptsächlich wegen dieser Reise in die Vergangenheit; er bestreitet nicht, dass auch menschliche Aktivitäten den Klimawandel beeinflussen, aber nicht in überwiegendem Maß.",x3:"Er ergänzt: In naher Zukunft wird diese Reise in die Vergangenheit das menschliche Immunsystem anregen und stärken, sodass es unheilbare Krankheiten wie Krebs überwindet; außerdem werde sich der Zustand von Menschen mit besonderen Bedürfnissen verbessern.",lh:"Vollständige Fassung",l1:"Die Zeit, wie wir sie kennen, läuft nicht mehr in nur eine Richtung.",l2:"Nach der Theorie der Zeitrotation vom 10. Mai 2010 des Forschers Mohamed Bouhamida ist das Universum am 10. Mai 2010 in eine neue Phase eingetreten: die Phase der Drehung und Rückkehr in die Vergangenheit, nachdem es zuvor vorwärts gelaufen war.",lq:"Für jeden vergehenden Kalendertag: 1000 Jahre Rückkehr in die Vergangenheit.",l3:"Die Theorie beruht auf einer zentralen Hypothese, einfach in der Formulierung und tiefgreifend in den Folgen. Das heißt: Der Abstand zwischen Gegenwart und Vergangenheit misst sich nicht nur in Tagen, sondern in den Tausenden von Jahren, die wir jeden Tag zurückreisen.",ex:"Beispiel für den 28. November 2026",e1:"Differenz = 6,046 Tage",e2:"6,046 × 1000 = 6,046,000 Jahre in der Vergangenheit",e3:"Das bedeutet: Am 28. November 2026 befinden wir uns am Punkt 6.046 Millionen Jahre in der Vergangenheit.",l4:"Mohamed Bouhamidas Kalender ist der Versuch, diesen neuen Verlauf der Zeit zu verstehen und das gregorianische Datum, in dem wir heute leben, mit dem wahren Datum zu verbinden, das wir in der fernen Vergangenheit erreicht haben.",l5:"Er ist nicht bloß ein Rechner für Tage und Jahre, sondern eine Einladung, über das Wesen der Zeit, ihre Richtung und unseren Platz in ihr nachzudenken.",title:"Die Theorie der Zeitrotation",by:"Vom Forscher",sh:"Kurzfassung",sp:"Nach der Theorie der Zeitrotation vom 10. Mai 2010 des Forschers Mohamed Bouhamida reist das Universum seit dem 10. Mai 2010 in die Vergangenheit, und zwar 1000 Jahre pro Kalendertag. Wir befinden uns heute also nicht in der Zukunft, sondern tief in der Vergangenheit.",f1:"Anzahl der Tage vom 10. Mai 2010 bis zum gewählten Datum × 1000",f2:"= Anzahl der Jahre in der Vergangenheit",hc:"Ihre Position in der Vergangenheit",ld:"Datum wählen",hv:"Millionen Jahre in ein Kalenderdatum umrechnen",lm:"Millionen Jahre in der Vergangenheit (max. 3 Nachkommastellen, z. B. 6.048)",ud:"Tage:",uy:"Jahre",um:"Millionen Jahre in der Vergangenheit",er:"Ungültige Eingabe",tv:"Kalender der Zeitreise:",cl:"Live-Zähler (Millionen Jahre)"},
+zh:{nv1:"摘要",nv2:"时间换算",nv3:"理论",nv4:"影响",nv5:"相关链接",nv6:"研究者",kh:"研究者的相关链接",pg:"页面",oe:"OEIS — Mohamed BOUHAMIDA 的搜索结果",op:"OEIS A045991 — PDF 文件",p24:"毕达哥拉斯计算器 — 24种情形",dio:"丢番图方程",li:"LinkedIn — 职业主页",yt:"YouTube — 研究者的频道",a0:"理论提出者",a1:"研究者穆罕默德·布哈米达",a2:"2010年5月10日时间回转理论由研究数论及末日事件的研究者于2011年12月写成。",a3:"生于1969年",a4:"阿尔及利亚纳阿马省艾因塞夫拉",eh:"时间回转在气候与健康方面的影响",x1:"研究者把宇宙比作一列巨型列车：它在2010年5月10日结束了去程，随即开始返程（驶向过去的各个站点），而返程速度比去程快36万倍。",xq:"登上山顶需要数日，而坠落只需几秒。",x2:"研究者还说：我们今天经历的气候类似于600万年前地球的气候，主要原因就是这种回到过去的旅行；他并不否认人类活动对气候变化也有影响，但不是主要的、最大的原因。",x3:"他还说：在不久的将来，这种回到过去的旅行将激发并增强人体免疫系统，使其战胜癌症等顽疾，同时也将改善特殊需要人群的状况。",lh:"完整版",l1:"我们所知的时间，已不再朝单一方向流动。",l2:"根据研究者穆罕默德·布哈米达提出的2010年5月10日时间回转理论，宇宙自2010年5月10日起进入了一个新阶段：此前它一直向前运行，如今开始回转，返回过去。",lq:"公历每过一天，便回到过去1000年。",l3:"该理论建立在一个核心假设之上：表述简单，影响深远。这意味着现在与过去之间的距离，不仅以天计算，更以我们每天回退的数千年计算。",ex:"2026年11月28日示例",e1:"天数差 = 6,046 天",e2:"6,046 × 1000 = 6,046,000 年前",e3:"这意味着：2026年11月28日，我们位于过去6.046百万年处。",l4:"穆罕默德·布哈米达的历法，是为了理解时间这一新走向所作的尝试，它把我们今天所处的公历日期，与我们在遥远过去中实际抵达的日期联系起来。",l5:"它不只是一个计算天数和年数的工具，更是邀请人们思考时间的本质、方向，以及我们身处其中的位置。",title:"时间回转理论",by:"研究者",sh:"简版",sp:"根据研究者穆罕默德·布哈米达（Mohamed Bouhamida）提出的2010年5月10日时间回转理论，自2010年5月10日起，宇宙开始回到过去，每过一个公历日便回退1000年。因此今天我们并非处在未来，而是身处过去的深处。",f1:"从2010年5月10日到所选日期的天数 × 1000",f2:"= 回到过去的年数",hc:"计算你在过去中的位置",ld:"选择日期",hv:"将百万年换算为公历日期",lm:"过去的百万年数（最多3位小数，如 6.048）",ud:"天数：",uy:"年",um:"百万年前",er:"输入无效",tv:"回到过去的历法：",cl:"实时计数器（百万年）"},
+hi:{nv1:"सारांश",nv2:"समय परिवर्तक",nv3:"सिद्धांत",nv4:"प्रभाव",nv5:"लिंक",nv6:"शोधकर्ता",kh:"शोधकर्ता से जुड़े कुछ लिंक",pg:"पृष्ठ",oe:"OEIS — Mohamed BOUHAMIDA के खोज परिणाम",op:"OEIS A045991 — PDF फ़ाइल",p24:"पाइथागोरस कैलकुलेटर — 24 स्थितियाँ",dio:"डायोफैंटाइन समीकरण",li:"LinkedIn — पेशेवर प्रोफ़ाइल",yt:"YouTube — शोधकर्ता का चैनल",a0:"सिद्धांत के रचयिता",a1:"शोधकर्ता मोहम्मद बूहमीदा",a2:"10 मई 2010 का समय-घुमाव सिद्धांत दिसंबर 2011 में संख्या-सिद्धांतों और काल के अंत की घटनाओं के शोधकर्ता द्वारा लिखा गया।",a3:"जन्म: 1969",a4:"ऐन सफ़रा, नआमा प्रांत, अल्जीरिया",eh:"समय के घुमाव के जलवायु और स्वास्थ्य पर प्रभाव",x1:"शोधकर्ता ब्रह्मांड की तुलना एक विशाल रेलगाड़ी से करते हैं, जिसने 10 मई 2010 को अपनी जाने की यात्रा पूरी की और तुरंत वापसी की यात्रा (अतीत के स्टेशनों की ओर) शुरू कर दी, लेकिन वापसी की गति जाने की गति से 360 हज़ार गुना अधिक है।",xq:"यदि पर्वत की चोटी पर चढ़ने में दिन लगते हैं, तो गिरने में केवल कुछ सेकंड लगते हैं।",x2:"शोधकर्ता आगे कहते हैं कि आज का जलवायु उस जलवायु जैसा है जो पृथ्वी का 6 मिलियन वर्ष पहले था, और इसका मुख्य कारण अतीत की ओर यह यात्रा है; वे इनकार नहीं करते कि मानवीय गतिविधियों की भी जलवायु परिवर्तन में भूमिका है, पर प्रमुख नहीं।",x3:"वे यह भी कहते हैं कि निकट भविष्य में अतीत की ओर यह यात्रा मानव प्रतिरक्षा तंत्र को सक्रिय और सशक्त करेगी ताकि वह कैंसर जैसी असाध्य बीमारियों पर विजय पा सके, और विशेष आवश्यकता वाले लोगों की स्थिति में भी सुधार होगा।",lh:"पूर्ण संस्करण",l1:"समय, जैसा हम उसे जानते हैं, अब एक ही दिशा में नहीं चलता।",l2:"शोधकर्ता मोहम्मद बूहमीदा के 10 मई 2010 के समय-घुमाव सिद्धांत के अनुसार, ब्रह्मांड 10 मई 2010 से एक नए चरण में प्रवेश कर चुका है — घुमाव और अतीत की ओर वापसी का चरण, जबकि पहले वह आगे बढ़ रहा था।",lq:"हर बीतते कैलेंडर दिन के बदले अतीत की ओर 1000 वर्ष की वापसी।",l3:"सिद्धांत एक केंद्रीय परिकल्पना पर टिका है, जो कहने में सरल और परिणामों में गहरी है। इसका अर्थ है कि वर्तमान और अतीत के बीच की दूरी केवल दिनों में नहीं, बल्कि उन हज़ारों वर्षों में नापी जाती है जिनसे हम हर दिन पीछे लौटते हैं।",ex:"28 नवंबर 2026 का उदाहरण",e1:"अंतर = 6,046 दिन",e2:"6,046 × 1000 = 6,046,000 वर्ष अतीत में",e3:"इसका अर्थ: 28 नवंबर 2026 को हम अतीत में 6.046 मिलियन वर्ष के बिंदु पर हैं।",l4:"मोहम्मद बूहमीदा का कैलेंडर समय के इस नए मार्ग को समझने का प्रयास है, जो आज की ग्रेगोरियन तारीख को उस वास्तविक तारीख से जोड़ता है जहाँ हम सुदूर अतीत में पहुँच चुके हैं।",l5:"यह केवल दिनों और वर्षों की गणना करने वाला उपकरण नहीं, बल्कि समय के स्वरूप, उसकी दिशा और उसमें हमारे स्थान पर चिंतन का निमंत्रण है।",title:"समय के घुमाव का सिद्धांत",by:"शोधकर्ता",sh:"संक्षिप्त संस्करण",sp:"शोधकर्ता मोहम्मद बूहमीदा (Mohamed Bouhamida) के 10 मई 2010 के समय-घुमाव सिद्धांत के अनुसार, ब्रह्मांड 10 मई 2010 से अतीत की ओर लौट रहा है — हर कैलेंडर दिन के बदले 1000 वर्ष। इसलिए आज हम भविष्य में नहीं, बल्कि अतीत की गहराई में हैं।",f1:"10 मई 2010 से चुनी गई तारीख तक के दिन × 1000",f2:"= अतीत में वर्षों की संख्या",hc:"अतीत में अपनी स्थिति जानें",ld:"तारीख चुनें",hv:"मिलियन वर्षों को कैलेंडर तारीख में बदलें",lm:"अतीत में मिलियन वर्ष (अधिकतम 3 दशमलव, जैसे 6.048)",ud:"दिन:",uy:"वर्ष",um:"मिलियन वर्ष अतीत में",er:"अमान्य मान",tv:"अतीत की यात्रा का कैलेंडर:",cl:"लाइव काउंटर (मिलियन वर्ष)"},
+ru:{nv1:"Кратко",nv2:"Конвертер",nv3:"Теория",nv4:"Последствия",nv5:"Ссылки",nv6:"Исследователь",kh:"Некоторые ссылки, связанные с исследователем",pg:"Страница",oe:"OEIS — результаты поиска по Mohamed BOUHAMIDA",op:"OEIS A045991 — файл PDF",p24:"Пифагоров калькулятор — 24 случая",dio:"Диофантовы уравнения",li:"LinkedIn — профессиональный профиль",yt:"YouTube — канал исследователя",a0:"Автор теории",a1:"Исследователь Мохамед Бухамида",a2:"Теория вращения времени от 10 мая 2010 года написана в декабре 2011 года исследователем теорий чисел и событий конца времён.",a3:"Родился в 1969 году",a4:"Айн-Сефра, вилайя Наама, Алжир",eh:"Климатические и медицинские последствия вращения времени",x1:"Исследователь сравнивает Вселенную с гигантским поездом, который завершил путь туда 10 мая 2010 года и сразу отправился в обратный путь (к станциям прошлого), но скорость обратного пути в 360 тысяч раз выше.",xq:"Если подъём на вершину горы занимает дни, то падение занимает лишь несколько секунд.",x2:"Исследователь добавляет: нынешний климат похож на климат Земли 6 миллионов лет назад, главным образом из-за этого путешествия в прошлое, хотя он не отрицает, что человеческая деятельность тоже влияет на изменение климата, но не в главной степени.",x3:"Он также добавляет: в ближайшем будущем это путешествие в прошлое стимулирует и укрепит иммунную систему человека, позволив ей победить неизлечимые болезни, например рак, а также улучшит состояние людей с особыми потребностями.",lh:"Полная версия",l1:"Время, каким мы его знаем, больше не течёт в одном направлении.",l2:"Согласно теории вращения времени от 10 мая 2010 года исследователя Мохамеда Бухамиды, 10 мая 2010 года Вселенная вступила в новую фазу — фазу поворота и возвращения в прошлое, после того как двигалась вперёд.",lq:"За каждый прошедший календарный день — 1000 лет возвращения в прошлое.",l3:"Теория опирается на центральную гипотезу, простую по формулировке и глубокую по следствиям. Это значит, что расстояние между настоящим и прошлым измеряется не только днями, но и тысячами лет, на которые мы возвращаемся каждый день.",ex:"Пример на 28 ноября 2026 года",e1:"Разница = 6 046 дней",e2:"6 046 × 1000 = 6 046 000 лет назад",e3:"Это значит: 28 ноября 2026 года мы находимся в точке 6.046 млн лет назад.",l4:"Календарь Мохамеда Бухамиды — попытка понять этот новый ход времени и связать григорианскую дату, в которой мы живём сегодня, с реальной датой, которой мы достигли в глубоком прошлом.",l5:"Это не просто калькулятор дней и лет, а приглашение задуматься о природе времени, его направлении и нашем месте в нём.",title:"Теория вращения времени",by:"Исследователь",sh:"Краткая версия",sp:"Согласно теории вращения времени от 10 мая 2010 года исследователя Мохамеда Бухамиды, с 10 мая 2010 года Вселенная движется назад в прошлое со скоростью 1000 лет за каждый календарный день. Поэтому сегодня мы находимся не в будущем, а глубоко в прошлом.",f1:"Число дней с 10 мая 2010 до выбранной даты × 1000",f2:"= число лет в прошлом",hc:"Узнайте своё место в прошлом",ld:"Выберите дату",hv:"Перевод миллионов лет в календарную дату",lm:"Миллионы лет в прошлом (до 3 знаков после запятой, напр. 6.048)",ud:"Дней:",uy:"лет",um:"млн лет назад",er:"Неверное значение",tv:"Календарь путешествия в прошлое:",cl:"Счётчик в реальном времени (млн лет)"},
+ja:{nv1:"要約",nv2:"時間変換",nv3:"理論",nv4:"影響",nv5:"リンク",nv6:"研究者",kh:"研究者に関するリンク",pg:"ページ",oe:"OEIS — Mohamed BOUHAMIDA の検索結果",op:"OEIS A045991 — PDFファイル",p24:"ピタゴラス計算機 — 24ケース",dio:"ディオファントス方程式",li:"LinkedIn — プロフィール",yt:"YouTube — 研究者のチャンネル",a0:"理論の提唱者",a1:"研究者ムハンマド・ブーハミダ",a2:"2010年5月10日の時間回転理論は、数論と終末の出来事を研究する研究者によって2011年12月に書かれました。",a3:"1969年生まれ",a4:"アルジェリア、ナーマ県、アイン・セフラ",eh:"時間の回転がもたらす気候と健康への影響",x1:"研究者は宇宙を巨大な列車にたとえます。この列車は2010年5月10日に往路を終え、すぐに復路（過去の駅への旅）に入りましたが、復路の速度は往路の36万倍です。",xq:"山頂への登りに数日かかっても、落下はほんの数秒で済みます。",x2:"研究者はさらに、今日の気候は600万年前の地球の気候に似ており、その主な原因はこの過去への旅だと述べます。人間の活動が気候変動に影響することも否定しませんが、主要な原因ではないとしています。",x3:"また、近い将来、この過去への旅は人間の免疫系を刺激して強化し、がんのような難病を克服させ、特別なニーズを持つ人々の状態も改善するだろうと述べています。",lh:"完全版",l1:"私たちの知る時間は、もはや一方向には進んでいません。",l2:"研究者ムハンマド・ブーハミダによる2010年5月10日の時間回転理論によると、宇宙は2010年5月10日に新たな段階に入りました。それまで前へ進んでいた宇宙が、回転して過去へ戻る段階です。",lq:"暦の1日が過ぎるごとに、過去へ1000年戻る。",l3:"この理論は、表現は単純でありながら結果は深遠な、一つの中心仮説に基づいています。つまり、現在と過去の隔たりは日数だけでなく、毎日さかのぼる数千年で測られるということです。",ex:"2026年11月28日の例",e1:"差 = 6,046日",e2:"6,046 × 1000 = 6,046,000年前",e3:"つまり、2026年11月28日の私たちは、過去6.046百万年の地点にいます。",l4:"ムハンマド・ブーハミダの暦は、時間のこの新たな流れを理解する試みであり、今日私たちが生きる西暦の日付と、遠い過去で実際に到達した日付を結びつけます。",l5:"それは単なる日数と年数の計算機ではなく、時間の本質、その向き、そして時間の中での私たちの位置について考えるための招待です。",title:"時間の回転理論",by:"研究者",sh:"短縮版",sp:"研究者ムハンマド・ブーハミダ（Mohamed Bouhamida）による2010年5月10日の時間回転理論によると、宇宙は2010年5月10日から過去へ戻り始め、暦の1日ごとに1000年ずつさかのぼっています。つまり私たちは今、未来ではなく、過去の奥深くにいます。",f1:"2010年5月10日から指定日までの日数 × 1000",f2:"= 過去へさかのぼった年数",hc:"過去での現在地を計算",ld:"日付を選択",hv:"百万年を西暦の日付に変換",lm:"過去の百万年数（小数点以下3桁まで、例 6.048）",ud:"日数：",uy:"年",um:"百万年前",er:"無効な入力",tv:"過去への旅のカレンダー：",cl:"リアルタイムカウンター（百万年）"},
+it:{nv1:"Sintesi",nv2:"Convertitore",nv3:"Teoria",nv4:"Conseguenze",nv5:"Link",nv6:"Ricercatore",kh:"Alcuni link relativi al ricercatore",pg:"Pagina",oe:"OEIS — risultati di ricerca per Mohamed BOUHAMIDA",op:"OEIS A045991 — file PDF",p24:"Calcolatore pitagorico — 24 casi",dio:"Equazioni diofantee",li:"LinkedIn — profilo professionale",yt:"YouTube — canale del ricercatore",a0:"Autore della teoria",a1:"Il ricercatore Mohamed Bouhamida",a2:"La teoria della rotazione del tempo del 10 maggio 2010 è stata scritta nel dicembre 2011 dal ricercatore in teorie dei numeri e in eventi della fine dei tempi.",a3:"Nato nel 1969",a4:"Aïn Sefra, provincia di Naâma, Algeria",eh:"Conseguenze climatiche e sanitarie della rotazione del tempo",x1:"Il ricercatore paragona l’universo a un treno gigantesco che ha concluso il viaggio di andata il 10 maggio 2010 e ha subito iniziato il viaggio di ritorno (verso le stazioni del passato), ma la velocità del ritorno supera quella dell’andata di 360.000 volte.",xq:"Se salire in cima a una montagna richiede giorni, la caduta richiede solo pochi secondi.",x2:"Il ricercatore aggiunge che il clima di oggi somiglia a quello della Terra di 6 milioni di anni fa, principalmente a causa di questo viaggio nel passato, senza negare che anche le attività umane contribuiscano al cambiamento climatico, ma non in misura principale.",x3:"Aggiunge inoltre che in un futuro prossimo questo viaggio nel passato stimolerà e rafforzerà il sistema immunitario umano, permettendogli di vincere malattie incurabili come il cancro, e migliorerà anche la condizione delle persone con esigenze speciali.",lh:"Versione completa",l1:"Il tempo, come lo conosciamo, non scorre più in una sola direzione.",l2:"Secondo la teoria della rotazione del tempo del 10 maggio 2010 del ricercatore Mohamed Bouhamida, il 10 maggio 2010 l’universo è entrato in una nuova fase: quella della rotazione e del ritorno al passato, dopo essere andato avanti.",lq:"Per ogni giorno del calendario che passa, 1000 anni di ritorno al passato.",l3:"La teoria poggia su un’ipotesi centrale, semplice nella formulazione e profonda nelle conseguenze. Significa che la distanza tra presente e passato si misura non solo in giorni, ma nelle migliaia di anni che percorriamo all’indietro ogni giorno.",ex:"Esempio per il 28 novembre 2026",e1:"Differenza = 6,046 giorni",e2:"6,046 × 1000 = 6,046,000 anni nel passato",e3:"Ciò significa che il 28 novembre 2026 ci troviamo al punto 6.046 milioni di anni nel passato.",l4:"Il calendario di Mohamed Bouhamida è un tentativo di comprendere questo nuovo corso del tempo, collegando la data gregoriana in cui viviamo oggi con la data reale raggiunta nel passato remoto.",l5:"Non è un semplice calcolatore di giorni e anni, ma un invito a riflettere sulla natura del tempo, sulla sua direzione e sul nostro posto in esso.",title:"La teoria della rotazione del tempo",by:"Del ricercatore",sh:"Versione breve",sp:"Secondo la teoria della rotazione del tempo del 10 maggio 2010 del ricercatore Mohamed Bouhamida, l’universo torna indietro nel passato dal 10 maggio 2010 al ritmo di 1000 anni per ogni giorno del calendario. Oggi quindi non siamo nel futuro, ma nel profondo del passato.",f1:"Numero di giorni dal 10 maggio 2010 alla data scelta × 1000",f2:"= numero di anni nel passato",hc:"Calcola la tua posizione nel passato",ld:"Scegli una data",hv:"Converti milioni di anni in data del calendario",lm:"Milioni di anni nel passato (max 3 decimali, es. 6.048)",ud:"Giorni:",uy:"anni",um:"milioni di anni nel passato",er:"Valore non valido",tv:"Calendario del viaggio nel passato:",cl:"Contatore in tempo reale (milioni di anni)"},
+sv:{nv1:"Sammanfattning",nv2:"Omvandlare",nv3:"Teorin",nv4:"Följder",nv5:"Länkar",nv6:"Forskaren",kh:"Några länkar om forskaren",pg:"Sida",oe:"OEIS — sökresultat för Mohamed BOUHAMIDA",op:"OEIS A045991 — PDF-fil",p24:"Pythagoreisk kalkylator — 24 fall",dio:"Diofantiska ekvationer",li:"LinkedIn — yrkesprofil",yt:"YouTube — forskarens kanal",a0:"Teorins upphovsman",a1:"Forskaren Mohamed Bouhamida",a2:"Teorin om tidens rotation den 10 maj 2010 skrevs i december 2011 av forskaren i talteorier och händelser vid tidens slut.",a3:"Född 1969",a4:"Aïn Sefra, provinsen Naâma, Algeriet",eh:"Klimat- och hälsokonsekvenser av tidens rotation",x1:"Forskaren liknar universum vid ett gigantiskt tåg som avslutade sin utresa den 10 maj 2010 och genast påbörjade återresan (mot det förflutnas stationer), men återresans hastighet överstiger utresans med 360 000 gånger.",xq:"Om uppstigningen till ett bergstopp tar dagar tar fallet bara några sekunder.",x2:"Forskaren tillägger att dagens klimat liknar jordens klimat för 6 miljoner år sedan, huvudsakligen på grund av denna resa in i det förflutna, utan att förneka att mänsklig verksamhet också påverkar klimatförändringarna, men inte i huvudsak.",x3:"Han tillägger även att denna resa i en nära framtid kommer att stimulera och stärka människans immunsystem så att det besegrar svårbotliga sjukdomar som cancer, och även förbättra tillståndet för personer med särskilda behov.",lh:"Fullständig version",l1:"Tiden, som vi känner den, går inte längre i bara en riktning.",l2:"Enligt teorin om tidens rotation den 10 maj 2010 av forskaren Mohamed Bouhamida gick universum den 10 maj 2010 in i en ny fas: rotationens och återvändandets fas mot det förflutna, efter att tidigare ha rört sig framåt.",lq:"För varje kalenderdag som går: 1000 års återgång till det förflutna.",l3:"Teorin bygger på en central hypotes, enkel i sin formulering och djup i sina konsekvenser. Det innebär att avståndet mellan nutid och förfluten tid inte bara mäts i dagar, utan i de tusentals år vi reser tillbaka varje dag.",ex:"Exempel för 28 november 2026",e1:"Skillnad = 6 046 dagar",e2:"6 046 × 1000 = 6 046 000 år i det förflutna",e3:"Det betyder att vi den 28 november 2026 befinner oss vid punkten 6.046 miljoner år i det förflutna.",l4:"Mohamed Bouhamidas kalender är ett försök att förstå tidens nya förlopp och knyta samman det gregorianska datum vi lever i idag med det verkliga datum vi nått i det avlägsna förflutna.",l5:"Den är inte bara en räknare för dagar och år, utan en inbjudan att fundera över tidens natur, dess riktning och vår plats i den.",title:"Teorin om tidens rotation",by:"Av forskaren",sh:"Kort version",sp:"Enligt teorin om tidens rotation den 10 maj 2010 av forskaren Mohamed Bouhamida har universum sedan den 10 maj 2010 färdats tillbaka i tiden med 1000 år för varje kalenderdag. Idag befinner vi oss alltså inte i framtiden, utan djupt inne i det förflutna.",f1:"Antal dagar från 10 maj 2010 till valt datum × 1000",f2:"= antal år i det förflutna",hc:"Beräkna din position i det förflutna",ld:"Välj datum",hv:"Omvandla miljoner år till kalenderdatum",lm:"Miljoner år i det förflutna (högst 3 decimaler, t.ex. 6.048)",ud:"Dagar:",uy:"år",um:"miljoner år i det förflutna",er:"Ogiltigt värde",tv:"Kalender för tidsresan:",cl:"Liveräknare (miljoner år)"},
+tr:{nv1:"Özet",nv2:"Zaman çevirici",nv3:"Teori",nv4:"Sonuçlar",nv5:"Bağlantılar",nv6:"Araştırmacı",kh:"Araştırmacıyla ilgili bazı bağlantılar",pg:"Sayfa",oe:"OEIS — Mohamed BOUHAMIDA arama sonuçları",op:"OEIS A045991 — PDF dosyası",p24:"Pisagor hesaplayıcı — 24 durum",dio:"Diofant denklemleri",li:"LinkedIn — profesyonel profil",yt:"YouTube — araştırmacının kanalı",a0:"Teorinin sahibi",a1:"Araştırmacı Mohamed Bouhamida",a2:"10 Mayıs 2010 tarihli Zamanın Dönüşü Teorisi, sayı teorileri ve zamanın sonu olayları araştırmacısı tarafından Aralık 2011’de yazıldı.",a3:"1969 doğumlu",a4:"Aïn Sefra, Naâma ili, Cezayir",eh:"Zamanın dönüşünün iklimsel ve sağlık açısından sonuçları",x1:"Araştırmacı evreni, gidiş yolculuğunu 10 Mayıs 2010’da tamamlayıp hemen dönüş yolculuğuna (geçmişin istasyonlarına seyahat) başlayan dev bir trene benzetiyor; ancak dönüş hızı gidiş hızından 360 bin kat fazla.",xq:"Bir dağın zirvesine çıkmak günler sürüyorsa, düşmek yalnızca birkaç saniye sürer.",x2:"Araştırmacı, bugün yaşadığımız iklimin Dünya’nın 6 milyon yıl önceki iklimine benzediğini ve bunun başlıca nedeninin geçmişe doğru bu yolculuk olduğunu söylüyor; insan faaliyetlerinin de iklim değişikliğinde rolü olduğunu reddetmiyor, ancak bunu başlıca neden saymıyor.",x3:"Ayrıca yakın gelecekte bu yolculuğun insan bağışıklık sistemini harekete geçirip güçlendireceğini, böylece kanser gibi tedavisi zor hastalıkların yenileceğini ve özel gereksinimli kişilerin durumunun da düzeleceğini ekliyor.",lh:"Tam sürüm",l1:"Bildiğimiz anlamda zaman artık tek yönde akmıyor.",l2:"Araştırmacı Mohamed Bouhamida’nın 10 Mayıs 2010 tarihli Zamanın Dönüşü Teorisi’ne göre evren, 10 Mayıs 2010’da yeni bir evreye girdi: önceden ileri doğru giderken, şimdi dönüş ve geçmişe geri dönüş evresine.",lq:"Geçen her takvim günü için geçmişe 1000 yıllık dönüş.",l3:"Teori, ifadesi basit, sonuçları derin merkezi bir varsayıma dayanır. Bu, şimdi ile geçmiş arasındaki farkın yalnızca günlerle değil, her gün geri gittiğimiz binlerce yılla ölçüldüğü anlamına gelir.",ex:"28 Kasım 2026 için örnek",e1:"Fark = 6,046 gün",e2:"6,046 × 1000 = 6,046,000 yıl geçmişte",e3:"Bu şu demek: 28 Kasım 2026’da geçmişte 6.046 milyon yıl noktasındayız.",l4:"Mohamed Bouhamida’nın takvimi, zamanın bu yeni seyrini anlama girişimidir; bugün yaşadığımız Miladi tarihi, uzak geçmişte ulaştığımız gerçek tarihe bağlar.",l5:"Sadece gün ve yıl hesaplayan bir araç değil; zamanın doğası, yönü ve onun içindeki yerimiz üzerine düşünmeye davettir.",title:"Zamanın Dönüşü Teorisi",by:"Araştırmacı",sh:"Kısa sürüm",sp:"Araştırmacı Mohamed Bouhamida’nın 10 Mayıs 2010 tarihli Zamanın Dönüşü Teorisi’ne göre evren, 10 Mayıs 2010’dan beri takvimdeki her gün için 1000 yıl hızla geçmişe doğru gidiyor. Yani bugün gelecekte değil, geçmişin derinliklerindeyiz.",f1:"10 Mayıs 2010’dan seçilen tarihe kadar gün sayısı × 1000",f2:"= geçmişteki yıl sayısı",hc:"Geçmişteki konumunuzu hesaplayın",ld:"Tarih seçin",hv:"Milyon yılı takvim tarihine çevirin",lm:"Geçmişte milyon yıl (en fazla 3 ondalık, örn. 6.048)",ud:"Gün:",uy:"yıl",um:"milyon yıl önce",er:"Geçersiz değer",tv:"Geçmişe yolculuk takvimi:",cl:"Canlı sayaç (milyon yıl)"},
+pt:{nv1:"Resumo",nv2:"Conversor",nv3:"Teoria",nv4:"Consequências",nv5:"Links",nv6:"Pesquisador",kh:"Alguns links do pesquisador",pg:"Página",oe:"OEIS — resultados da pesquisa por Mohamed BOUHAMIDA",op:"OEIS A045991 — ficheiro PDF",p24:"Calculadora pitagórica — 24 casos",dio:"Equações diofantinas",li:"LinkedIn — perfil profissional",yt:"YouTube — canal do pesquisador",a0:"Autor da teoria",a1:"O pesquisador Mohamed Bouhamida",a2:"A teoria da rotação do tempo de 10 de maio de 2010 foi escrita em dezembro de 2011 pelo pesquisador em teorias dos números e em acontecimentos do fim dos tempos.",a3:"Nascido em 1969",a4:"Aïn Sefra, província de Naâma, Argélia",eh:"Consequências climáticas e de saúde da rotação do tempo",x1:"O pesquisador compara o universo a um comboio gigante que terminou a viagem de ida em 10 de maio de 2010 e iniciou logo a viagem de regresso (rumo às estações do passado), mas a velocidade do regresso supera a da ida em 360 mil vezes.",xq:"Se subir ao cume de uma montanha leva dias, a queda leva apenas alguns segundos.",x2:"O pesquisador acrescenta que o clima atual se assemelha ao da Terra há 6 milhões de anos, principalmente por causa desta viagem ao passado, sem negar que as atividades humanas também influenciam as alterações climáticas, mas não de forma principal.",x3:"Acrescenta ainda que, num futuro próximo, esta viagem ao passado estimulará e fortalecerá o sistema imunitário humano para vencer doenças incuráveis como o cancro, e melhorará também a condição das pessoas com necessidades especiais.",lh:"Versão completa",l1:"O tempo, tal como o conhecemos, já não segue numa só direção.",l2:"Segundo a teoria da rotação do tempo de 10 de maio de 2010, do pesquisador Mohamed Bouhamida, o universo entrou em 10 de maio de 2010 numa nova fase: a da rotação e do regresso ao passado, depois de ter avançado para a frente.",lq:"Por cada dia do calendário que passa, 1000 anos de regresso ao passado.",l3:"A teoria assenta numa hipótese central, simples na formulação e profunda nas consequências. Isto significa que a distância entre o presente e o passado não se mede apenas em dias, mas nos milhares de anos que recuamos a cada dia.",ex:"Exemplo para 28 de novembro de 2026",e1:"Diferença = 6046 dias",e2:"6046 × 1000 = 6 046 000 anos no passado",e3:"Isto significa que, em 28 de novembro de 2026, estamos no ponto 6.046 milhões de anos no passado.",l4:"O calendário de Mohamed Bouhamida é uma tentativa de compreender este novo curso do tempo, ligando a data gregoriana em que vivemos hoje à data real a que chegámos no passado remoto.",l5:"Não é apenas uma calculadora de dias e anos, mas um convite a refletir sobre a natureza do tempo, a sua direção e o nosso lugar nele.",title:"A teoria da rotação do tempo",by:"Do pesquisador",sh:"Versão resumida",sp:"Segundo a teoria da rotação do tempo de 10 de maio de 2010, do pesquisador Mohamed Bouhamida, o universo regressa ao passado desde 10 de maio de 2010, à razão de 1000 anos por cada dia do calendário. Hoje, portanto, não estamos no futuro, mas no fundo do passado.",f1:"Número de dias de 10 de maio de 2010 até a data escolhida × 1000",f2:"= número de anos no passado",hc:"Calcule a sua posição no passado",ld:"Escolha uma data",hv:"Converter milhões de anos em data do calendário",lm:"Milhões de anos no passado (máx. 3 casas decimais, ex. 6.048)",ud:"Dias:",uy:"anos",um:"milhões de anos no passado",er:"Valor inválido",tv:"Calendário da viagem ao passado:",cl:"Contador em tempo real (milhões de anos)"},
+fa:{nv1:"خلاصه",nv2:"مبدل زمان",nv3:"نظریه",nv4:"پیامدها",nv5:"پیوندها",nv6:"پژوهشگر",kh:"چند پیوند مربوط به پژوهشگر",pg:"صفحه",oe:"OEIS — نتایج جست‌وجوی Mohamed BOUHAMIDA",op:"OEIS A045991 — فایل PDF",p24:"ماشین‌حساب فیثاغورسی — 24 حالت",dio:"معادلات دیوفانتی",li:"LinkedIn — نمایهٔ حرفه‌ای",yt:"YouTube — کانال پژوهشگر",a0:"واضع نظریه",a1:"پژوهشگر محمد بوحمیده",a2:"نظریهٔ چرخش زمان 10 مه 2010 در دسامبر 2011 به قلم پژوهشگر نظریه‌های اعداد و رویدادهای پایان زمان نوشته شد.",a3:"متولد 1969",a4:"عین‌الصفرا، استان نعامه، الجزایر",eh:"پیامدهای اقلیمی و سلامتی چرخش زمان",x1:"پژوهشگر کیهان را به قطاری غول‌پیکر تشبیه می‌کند که سفر رفت خود را در 10 مه 2010 به پایان رساند و بی‌درنگ سفر بازگشت (سفر به ایستگاه‌های گذشته) را آغاز کرد، اما سرعت بازگشت 360 هزار برابر سرعت رفت است.",xq:"اگر بالا رفتن به قلهٔ کوه روزها طول بکشد، سقوط تنها چند ثانیه زمان می‌برد.",x2:"پژوهشگر می‌افزاید: اقلیم امروز ما شبیه اقلیم زمین در 6 میلیون سال پیش است و دلیل اصلی آن همین سفر به گذشته است؛ او منکر نقش فعالیت‌های انسانی در تغییر اقلیم نیست، اما آن را عامل اصلی و عمده نمی‌داند.",x3:"او همچنین می‌افزاید: در آیندهٔ نزدیک، این سفر به گذشته سامانهٔ ایمنی بدن انسان را تحریک و تقویت می‌کند تا بر بیماری‌های صعب‌العلاجی مانند سرطان غلبه کند، و وضعیت افراد دارای نیازهای ویژه نیز بهبود می‌یابد.",lh:"نسخهٔ کامل",l1:"زمان، آن‌گونه که می‌شناسیم، دیگر در یک جهت حرکت نمی‌کند.",l2:"بر پایهٔ نظریهٔ چرخش زمان 10 مه 2010 از پژوهشگر محمد بوحمیده، کیهان از 10 مه 2010 وارد مرحله‌ای تازه شده است: مرحلهٔ چرخش و بازگشت به گذشته، پس از آنکه به‌سوی جلو در حرکت بود.",lq:"به‌ازای هر روز میلادی که می‌گذرد، 1000 سال بازگشت به گذشته.",l3:"این نظریه بر یک فرضیهٔ مرکزی استوار است که در بیان ساده و در پیامدها ژرف است. یعنی فاصلهٔ حال و گذشته تنها با روز سنجیده نمی‌شود، بلکه با هزاران سالی سنجیده می‌شود که هر روز به عقب بازمی‌گردیم.",ex:"مثال برای 28 نوامبر 2026",e1:"اختلاف = 6,046 روز",e2:"6,046 × 1000 = 6,046,000 سال در گذشته",e3:"این یعنی در 28 نوامبر 2026 ما در نقطهٔ 6.046 میلیون سال پیش قرار داریم.",l4:"تقویم محمد بوحمیده تلاشی است برای فهم این مسیر تازهٔ زمان و پیوند دادن تاریخ میلادیِ امروز با تاریخ واقعی که در گذشتهٔ دور به آن رسیده‌ایم.",l5:"این تنها یک ماشین‌حساب روز و سال نیست، بلکه دعوتی است به اندیشیدن دربارهٔ ماهیت زمان، جهت آن و جایگاه ما در آن.",title:"نظریهٔ چرخش زمان",by:"پژوهشگر",sh:"نسخهٔ کوتاه",sp:"بر پایهٔ نظریهٔ چرخش زمان 10 مه 2010 از پژوهشگر محمد بوحمیده، کیهان از 10 مه 2010 به‌سوی گذشته بازمی‌گردد، به‌ازای هر روز میلادی 1000 سال. پس امروز ما در آینده نیستیم، بلکه در اعماق گذشته هستیم.",f1:"تعداد روزها از 10 مه 2010 تا تاریخ مورد نظر × 1000",f2:"= تعداد سال‌ها در گذشته",hc:"جایگاه خود را در گذشته حساب کنید",ld:"یک تاریخ انتخاب کنید",hv:"تبدیل میلیون سال به تاریخ میلادی",lm:"میلیون سال در گذشته (حداکثر 3 رقم اعشار، مثلاً 6.048)",ud:"روزها:",uy:"سال",um:"میلیون سال پیش",er:"مقدار نامعتبر",tv:"تقویم سفر به گذشته:",cl:"شمارندهٔ زنده (میلیون سال)"}};
+  function tx(k){return (T[LANG]&&T[LANG][k])||T.ar[k]||'';}
+  var g=document.getElementById('ticks'),s='';
+  for(var i=0;i<60;i++){
+    var long=i%5===0,a=i*6*Math.PI/180,r1=long?70:76,r2=82;
+    s+='<line class="tick" x1="'+(100+r1*Math.sin(a)).toFixed(2)+'" y1="'+(100-r1*Math.cos(a)).toFixed(2)+'" x2="'+(100+r2*Math.sin(a)).toFixed(2)+'" y2="'+(100-r2*Math.cos(a)).toFixed(2)+'"/>';
+  }
+  g.innerHTML=s;
+  var ng=document.getElementById('nums'),ns='';
+  for(var k=1;k<=12;k++){var b=k*30*Math.PI/180;ns+='<text class="num" x="'+(100+60*Math.sin(b)).toFixed(2)+'" y="'+(100-60*Math.cos(b)).toFixed(2)+'">'+k+'</text>';}
+  ng.innerHTML=ns;
+
+  var input=document.getElementById('d'),
+      days=document.getElementById('days'),
+      years=document.getElementById('years'),
+      note=document.getElementById('note'),
+      nf=new Intl.NumberFormat('en-US'),
+      start=Date.UTC(2010,4,10);
+  var now=new Date();
+  input.value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  function update(){
+    var p=input.value.split('-');
+    if(p.length!==3){days.textContent='';years.textContent='';note.textContent=tx('er');return;}
+    var n=Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-start)/86400000);
+    if(n<0){days.textContent='';years.textContent='';note.textContent=tx('er');return;}
+    days.textContent=tx('ud')+' '+nf.format(n);
+    years.textContent=nf.format(n*1000)+' '+tx('uy');
+    var f=fmtDate(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])),true),m=(n/1000).toFixed(3);note.textContent=LANG==='ar'?'يوم '+f.wd+' '+f.dm+' يوافق '+m+' مليون سنة في الماضي':f.wd+' '+f.dm+' = '+m+' '+tx('um');
+  }
+  input.addEventListener('input',update);
+  
+
+  /* converter: million years -> Gregorian date */
+  var mi=document.getElementById('m'),cd=document.getElementById('cdays'),
+      cdt=document.getElementById('cdate'),cn=document.getElementById('cnote');
+  var MON=['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+      DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  function fmtDate(d,utc){
+    var w=utc?d.getUTCDay():d.getDay(),dd=utc?d.getUTCDate():d.getDate(),
+        mm=utc?d.getUTCMonth():d.getMonth(),yy=utc?d.getUTCFullYear():d.getFullYear();
+    if(LANG!=='ar'){try{return {wd:new Intl.DateTimeFormat(LOC[LANG],{weekday:'long',timeZone:utc?'UTC':undefined}).format(d),dm:new Intl.DateTimeFormat(LOC[LANG],{day:'numeric',month:'long',year:'numeric',timeZone:utc?'UTC':undefined}).format(d)};}catch(e){}}
+    return {wd:DAY[w],dm:dd+' '+MON[mm]+' '+yy};
+  }
+  function convert(){
+    var raw=mi.value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[,،٫]/g,'.').replace(/[^0-9.]/g,'');
+    var pi=raw.indexOf('.');
+    if(pi>-1){raw=raw.slice(0,pi+1)+raw.slice(pi+1).replace(/\./g,'').slice(0,3);}
+    if(raw!==mi.value)mi.value=raw;
+    var v=parseFloat(raw);
+    if(isNaN(v)||v<0||v>90000){cd.textContent='';cdt.textContent='';cn.textContent=tx('er');return;}
+    var n=Math.round(v*1000),d=new Date(start+n*86400000);
+    cd.textContent=tx('ud')+' '+nf.format(n);
+    var f=fmtDate(d,true);cdt.textContent=f.wd+' '+f.dm;
+    cn.textContent=(LANG==='ar'?'التاريخ الميلادي المقابل لـ '+v+' مليون سنة في الماضي':v+' '+tx('um'));
+  }
+  mi.addEventListener('input',convert);
+  update();convert();
+
+  /* live clock: analog + digital, normal direction */
+  var hh=document.getElementById('hh'),hm=document.getElementById('hm'),
+      hs=document.getElementById('hs'),dig=document.getElementById('dig'),
+      dwd=document.getElementById('dwd'),ddm=document.getElementById('ddm'),
+      dtr=document.getElementById('dtr'),cnt=document.getElementById('cnt');
+  /* Hijri date (Umm al-Qura) with show/hide toggle */
+  var HJL={ar:['إظهار التقويم الهجري','إخفاء التقويم الهجري'],en:['Show Hijri date','Hide Hijri date'],fr:['Afficher la date hégirienne','Masquer la date hégirienne'],es:['Mostrar fecha hegiriana','Ocultar fecha hegiriana'],de:['Hidschri-Datum anzeigen','Hidschri-Datum ausblenden'],zh:['显示伊斯兰历','隐藏伊斯兰历'],hi:['हिजरी तिथि दिखाएँ','हिजरी तिथि छिपाएँ'],ru:['Показать дату по хиджре','Скрыть дату по хиджре'],ja:['ヒジュラ暦を表示','ヒジュラ暦を非表示'],it:['Mostra data egiriana','Nascondi data egiriana'],sv:['Visa hijri-datum','Dölj hijri-datum'],tr:['Hicri tarihi göster','Hicri tarihi gizle'],pt:['Mostrar data hegiriana','Ocultar data hegiriana'],fa:['نمایش تاریخ هجری قمری','پنهان کردن تاریخ هجری قمری'],ur:['ہجری تاریخ دکھائیں','ہجری تاریخ چھپائیں']},
+      hjEl=document.getElementById('dhj'),hjBtn=document.getElementById('hjbtn'),hjOn=true,hjFmt=null,hjFmtLang='';
+  try{if(localStorage.getItem('hijri')==='off')hjOn=false;}catch(e){}
+  function setHj(t){
+    var L=HJL[LANG]||HJL.ar;
+    hjBtn.textContent=hjOn?L[1]:L[0];hjBtn.setAttribute('aria-pressed',hjOn?'true':'false');
+    hjEl.hidden=!hjOn;
+    if(!hjOn)return;
+    try{
+      if(hjFmtLang!==LANG){
+        var base=(LANG==='ar')?'ar':String(LOC[LANG]||'en').split('-u-')[0];
+        hjFmt=new Intl.DateTimeFormat(base+'-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'});hjFmtLang=LANG;
+      }
+      hjEl.textContent=hjFmt.format(t||new Date());
+      hjEl.lang=LANG;
+    }catch(e){hjEl.hidden=true;hjBtn.hidden=true;}
+  }
+  hjBtn.addEventListener('click',function(){
+    hjOn=!hjOn;
+    try{localStorage.setItem('hijri',hjOn?'on':'off');}catch(e){}
+    setHj(new Date());
+  });
+  new MutationObserver(function(){setHj(new Date());}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  function two(x){return String(x).padStart(2,'0');}
+  function tick(){
+    var t=new Date(),h=t.getHours(),m=t.getMinutes(),s=t.getSeconds();
+    hh.setAttribute('transform','rotate('+((h%12)*30+m*0.5)+' 100 100)');
+    hm.setAttribute('transform','rotate('+(m*6+s*0.1)+' 100 100)');
+    hs.setAttribute('transform','rotate('+(s*6)+' 100 100)');
+    dig.textContent=two(h)+':'+two(m)+':'+two(s);
+    var fd=fmtDate(t,false);dwd.textContent=fd.wd;ddm.textContent=fd.dm;setHj(t);
+    var nd=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000);
+    dtr.textContent=tx('tv')+' '+(nd/1000).toFixed(3)+' '+tx('um');
+  }
+  tick();
+  setInterval(tick,1000);
+  function counter(){
+    var t=new Date(),
+        n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000),
+        f=(t.getHours()*3600+t.getMinutes()*60+t.getSeconds()+t.getMilliseconds()/1000)/86400;
+    cnt.textContent=((n+f)/1000).toFixed(8);
+  }
+  counter();
+  setInterval(counter,100);
+
+  /* language switcher */
+  var sel=document.getElementById('lang'),d0=document.getElementById('d0');
+  function applyLang(l){
+    LANG=T[l]?l:'ar';
+    var r=document.documentElement,rtl=LANG==='ar'||LANG==='fa'||LANG==='ur';
+    r.lang=LANG;r.dir=rtl?'rtl':'ltr';
+    document.querySelectorAll('[data-i]').forEach(function(e){
+      if(e.dataset.ar===undefined)e.dataset.ar=e.innerHTML;
+      e.innerHTML=(LANG!=='ar'&&T[LANG][e.dataset.i])||e.dataset.ar;
+    });
+    document.getElementById('nm').textContent=LANG==='ur'?'محمد بوحمیدہ':(rtl?'محمد بوحميدة':'Mohamed Bouhamida');
+    d0.textContent=fmtDate(new Date(Date.UTC(2010,4,10)),true).dm;
+    document.querySelectorAll('[data-n]').forEach(function(e){
+      if(e.dataset.ar===undefined)e.dataset.ar=e.innerHTML;
+      e.innerHTML=LANG==='ar'?e.dataset.ar:'Time Algeria — '+tx('pg')+' '+e.dataset.n;
+    });
+    document.title=LANG==='ar'?'نظرية استدارة الزمان 10 ماي 2010':tx('title')+' — '+d0.textContent;
+    document.getElementById('ft').textContent=document.title;
+    update();convert();tick();counter();
+  }
+  sel.addEventListener('change',function(){
+    try{localStorage.setItem('lang',sel.value);}catch(e){}
+    applyLang(sel.value);
+  });
+  var sv='ar';
+  try{sv=localStorage.getItem('lang')||'ar';}catch(e){}
+  sel.value=T[sv]?sv:'ar';
+  if(sel.value!=='ar')applyLang(sel.value);
+})();
+</script>
+<script>
+(function(){
+  var NS='bhmd92-time-rotation-theory',KEY='visitors',
+      box=document.getElementById('vis'),num=document.getElementById('visn'),lab=document.getElementById('visl'),
+      L={ar:"عدد زوار الصفحة منذ الإنشاء",en:"Page visitors since launch",fr:"Visiteurs de la page depuis la création",es:"Visitantes de la página desde su creación",de:"Seitenbesucher seit der Erstellung",zh:"自创建以来的访客数",hi:"निर्माण के बाद से पृष्ठ के आगंतुक",ru:"Посетителей страницы с момента создания",ja:"作成以来の訪問者数",it:"Visitatori della pagina dalla creazione",sv:"Sidbesökare sedan skapandet",tr:"Oluşturulduğundan beri ziyaretçi sayısı",pt:"Visitantes da página desde a criação",fa:"شمار بازدیدکنندگان صفحه از زمان ایجاد",ur:"تخلیق کے بعد سے صفحے کے وزیٹرز"};
+  function setLab(){lab.textContent=L[document.documentElement.lang]||L.ar;}
+  new MutationObserver(setLab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  setLab();
+  fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+KEY)
+    .then(function(r){if(!r.ok)throw new Error('http');return r.json();})
+    .then(function(d){
+      var v=Number(d.value);
+      if(!isFinite(v))throw new Error('bad');
+      num.textContent=new Intl.NumberFormat('en-US').format(v);
+      box.hidden=false;
+    })
+    .catch(function(){box.hidden=true;});
+})();
+</script>
+<script>
+(function(){
+  var PAGES=['home','short','calc','long','effects','links','author'],
+      H={ar:"الرئيسية",en:"Home",fr:"Accueil",es:"Inicio",de:"Start",zh:"首页",hi:"मुखपृष्ठ",ru:"Главная",ja:"ホーム",it:"Home",sv:"Hem",tr:"Ana sayfa",pt:"Início",fa:"خانه",ur:"ہوم"},
+      PG={ar:["الصفحة {n} من {t}","السابق","التالي"],en:["Page {n} of {t}","Previous","Next"],fr:["Page {n} sur {t}","Précédent","Suivant"],es:["Página {n} de {t}","Anterior","Siguiente"],de:["Seite {n} von {t}","Zurück","Weiter"],zh:["第 {n} 页，共 {t} 页","上一页","下一页"],hi:["पृष्ठ {n} / {t}","पिछला","अगला"],ru:["Страница {n} из {t}","Назад","Далее"],ja:["{n} / {t} ページ","前へ","次へ"],it:["Pagina {n} di {t}","Precedente","Successivo"],sv:["Sida {n} av {t}","Föregående","Nästa"],tr:["Sayfa {n} / {t}","Önceki","Sonraki"],pt:["Página {n} de {t}","Anterior","Seguinte"],fa:["صفحه {n} از {t}","قبلی","بعدی"],ur:["صفحہ {n} از {t}","پچھلا","اگلا"]},
+      cur=0,
+      pvEl=document.getElementById('pgprev'),nxEl=document.getElementById('pgnext'),pnEl=document.getElementById('pgnum');
+  function setPager(){
+    var d=PG[document.documentElement.lang]||PG.ar,t=PAGES.length;
+    pnEl.textContent=d[0].replace('{n}',cur+1).replace('{t}',t);
+    pvEl.setAttribute('aria-label',d[1]);nxEl.setAttribute('aria-label',d[2]);
+    function set(a,i){
+      if(i<0||i>=t){a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');a.setAttribute('href','#'+PAGES[cur]);}
+      else{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');a.setAttribute('href','#'+PAGES[i]);}
+    }
+    set(pvEl,cur-1);set(nxEl,cur+1);
+  }
+  var links=document.querySelectorAll('.nav a');
+  function setHome(){var e=document.getElementById('nvh');if(e)e.textContent=H[document.documentElement.lang]||H.ar;}
+  function route(first){
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    if(PAGES.indexOf(h)<0)h='home';
+    PAGES.forEach(function(p){document.getElementById(p).classList.toggle('active',p===h);});
+    links.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+h;
+      a.classList.toggle('on',on);
+      if(on){a.setAttribute('aria-current','page');if(!first&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'});}
+      else a.removeAttribute('aria-current');
+    });
+    cur=PAGES.indexOf(h);setPager();
+    if(!first)window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',function(){route(false);});
+  new MutationObserver(setHome).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(setPager).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  setHome();route(true);
+})();
+</script>
+</body>
 </html>
