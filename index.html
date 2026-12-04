@@ -166,6 +166,10 @@ footer,footer#ft{color:var(--cred)}
 .pager .pn{color:var(--cgreen)}
 .out small#note,.out small#cnote{color:var(--cred);font-weight:800;font-size:1.05rem}
 .out small#days,.out small#cdays{color:var(--cgreen);font-weight:800;font-size:1.05rem}
+.datebox .trav,.datebox #dtr{color:var(--cred);font-weight:800;font-size:1.12rem;line-height:1.6}
+.datebox #dtr{white-space:pre-line}
+@media (min-width:900px){.datebox,.counterbox{flex:1 1 0;min-width:0}}
+.datebox .trav,.datebox #dtr{max-width:none;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -416,7 +420,7 @@ fa:{nv1:"خلاصه",nv2:"مبدل زمان",nv3:"نظریه",nv4:"پیامده�
     dig.textContent=two(h)+':'+two(m)+':'+two(s);
     var fd=fmtDate(t,false);dwd.textContent=fd.wd;ddm.textContent=fd.dm;setHj(t);
     var nd=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000);
-    dtr.textContent=tx('tv')+' '+(nd/1000).toFixed(3)+' '+tx('um');
+    dtr.textContent=tx('tv')+' '+(nd/1000).toFixed(3)+'\n'+tx('um');
   }
   tick();
   setInterval(tick,1000);
